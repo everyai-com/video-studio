@@ -58,4 +58,6 @@ C.shot('build', {
 ## Rules the crew keeps
 - One accent and one display face across every lane. The director sets the tokens in `film/index.html` before the artists start.
 - The lane follows the content, never the artist's preference: real UI never becomes a drawing, and a mechanism never becomes kinetic type.
+- **Resume the same artist for fix rounds.** Send a shot's notes to the subagent that built it (SendMessage to its id), not a fresh one: it keeps its context, its reasons and its checks. Start a new artist only when the shot is re-conceived.
+- **A match cut matches what the viewer sees.** On an isometric or 3D figure, match the shape's angle and position ON SCREEN, not its angle in the object's own space (a needle at 30° on the dial face is not at 30° on screen). Prove both sides with `C.check` on screen coordinates.
 - A cut is a decision. Default to `hard` on the beat; use `match` when two shots share a shape. `whip` and `push` are for energy changes, and crossfades are banned.

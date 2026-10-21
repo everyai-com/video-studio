@@ -31,7 +31,7 @@ node <this skill>/scripts/doctor.mjs --fix      # installs the npm/python pieces
 `<this skill>` is the folder holding this file. Departments are its sibling folders (`../motion-reel`, `../video-finish`, ...). Note which departments are available; never plan a shot for one that isn't, unless you install it first (with the user's OK for anything paid or global).
 
 ## 1. Intake: what is this film? (ONE round of questions)
-Get: what it's for and where it will be posted, the product/subject (URL, codebase, footage, or a story), rough length, formats (16:9, 9:16, 1:1, 4:5), references the user loves, voice (none, their own, generated), and budget for paid generation. Infer what you can (a URL means capture the real brand; "for TikTok" means 9:16 first, captions on). Ask only what's missing, in ONE AskUserQuestion round.
+Ask with AskUserQuestion (2–4 options per question, a recommended option first). Get: what it's for and where it will be posted, the product/subject (URL, codebase, footage, or a story), rough length, formats (16:9, 9:16, 1:1, 4:5), references the user loves, voice (none, their own, generated), and budget for paid generation. Infer what you can (a URL means capture the real brand; "for TikTok" means 9:16 first, captions on). Ask only what's missing, in ONE AskUserQuestion round.
 
 Then classify it with [reference/FORMATS.md](reference/FORMATS.md). Most requests are one recipe; ambitious ones combine two (a launch film with generated footage under motion graphics; a demo with a reel intro). Say which recipe you picked and why in one line.
 
@@ -45,6 +45,8 @@ It creates the production folder and `studio.json`, the ledger every department 
 
 ## 3. Direction, then STOP
 Inspiration first, never code first. Pull references (motion-reel's What Ships search for launch films, the user's own references, trending videos via treg for UGC/short-form), look at them (download, extract frames, Read the images), and write 2–3 genuinely different directions in `review/directions.md`. Each one: the hook line, the **signature moment** (the shot people will retell, built from the brand's own mark or noun), the style (from motion-reel's `reference/STYLES.md` for designed films), the recipe and which department makes which part, length, music plan, and spend.
+
+**Show the options as choices, not a wall of text.** First send what they need to see (reference stills, a contact sheet of each reference, a still or storyboard frame per direction) with SendUserFile, then ask with AskUserQuestion: one option per direction, the label is the direction's name, the description is the hook, the signature moment, the style, the length and the spend, the recommended one first marked "(Recommended)", and a `preview` with its beat sheet. The user can always pick "Other" to merge or redirect. Ask the same way whenever there is a real choice to make (style, voice, music route, which hook variant, paid vs free generation); never ask what you can decide yourself.
 
 **STOP.** Talk it through with the user and record the decision in their words in `studio.json → direction`.
 
@@ -96,6 +98,9 @@ node <studio>/../video-finish/scripts/deliver.mjs . --platforms youtube,shorts,r
 It writes `delivery/<platform>/` with the right master per platform, the poster (also frame 0), an SRT sidecar, and `delivery/manifest.json` with QC per file. Write `delivery/share-copy.txt`: 1–3 postable sentences in the film's voice, the product's own words, no "excited to share", no hashtags unless the brand uses them.
 
 Report: file paths, durations, loudness, final scores, the poster, the share copy (quoted), every fictional stand-in, everything generated (people, footage, music) and its licence, total spend, and anything knowingly imperfect. Offer tweaks; they go through `review/direction.md`.
+
+## When the user says "do it"
+Co-create up front, then go fast. Once a direction is chosen and the user says "do it", "just make it" or "give me the video": fold the script and storyboard gates into one short confirmation (or skip them if the user said to), keep only the spend gate for paid generation, send a watchable draft as early as possible (SendUserFile), and keep critique rounds running after it, re-sending each better cut with one line on what changed.
 
 ## Studio rules (every department, every film)
 - **Hook by 2 s. Something new every 2–4 s. No dead time.** `qc.mjs` measures frozen picture.

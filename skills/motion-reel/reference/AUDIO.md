@@ -59,6 +59,7 @@ python3 scripts/mix.py            → audio/mix.wav  (-14 LUFS integrated, true 
 - **Picture late (positive):** lead the visual with `C.spHit`, or move the cue.
 - **Picture early (negative, beyond -45 ms):** reduce the lead.
 - **Whoosh/riser:** these build into their cue by design. Judge them by ear and eye.
+- **Continuous motion fools the metric.** Where something is already moving near a hit (a needle sweeping, a camera push), the visual-onset detector latches onto that motion and reports a false offset. Hand-time those hits: step through `--at` stills around the cue a frame apart, find the frame where the hit lands on screen, and set the cue from it. Trust the stills over the number.
 
 ## 6. Measured sound checks (soundcheck.py)
 `python3 scripts/soundcheck.py --all` after `mix.py`, and again after the final render. The model can't listen, so it measures:
