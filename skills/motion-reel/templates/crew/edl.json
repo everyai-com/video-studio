@@ -1,0 +1,16 @@
+{
+  "note": "The editor's edit decision list (reference/CREW.md). Shots in order; every beat inside a shot is LOCAL (0 = its first beat). Cuts: hard | match (in.on names the shape) | whip (in.dir left|right|up|down) | wipe | push. L-cut: in.lead beats of the next shot's music before its picture. Compile with: node scripts/edl.mjs compile && node scripts/sync.mjs",
+  "title": "Product — 15 s",
+  "bpm": 120,
+  "fps": 60,
+  "formats": ["16x9"],
+  "poster": "end.hold",
+  "shots": [
+    { "id": "open", "lane": "engine", "beats": 8, "intent": "the problem, said in the user's words",
+      "text": ["Your line here."], "marks": { "w2": 1, "turn": 4 }, "music": "intro",
+      "sfx": [ { "at": 0, "type": "pop", "gain": 0.7 }, { "at": "turn", "type": "click", "gain": 0.6 } ] },
+    { "id": "end", "lane": "clayzo", "beats": 6, "in": { "cut": "whip", "dir": "left", "lead": 0.5 }, "intent": "the name and where to get it",
+      "text": ["product.com"], "marks": { "logo": 0.5, "hold": 3 }, "music": "drop",
+      "sfx": [ { "at": "logo", "type": "thump", "gain": 0.9 } ] }
+  ]
+}

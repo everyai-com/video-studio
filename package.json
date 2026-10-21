@@ -1,0 +1,13 @@
+{
+  "name": "video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A whole video studio for Claude Code: one director skill that commands script, motion graphics, AI footage, screen demos, UGC, captions, sound and delivery departments.",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node skills/video-studio/scripts/doctor.mjs --fix",
+    "doctor": "node skills/video-studio/scripts/doctor.mjs",
+    "test": "node test/smoke.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

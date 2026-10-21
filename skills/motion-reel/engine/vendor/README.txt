@@ -1,0 +1,1 @@
+p5.brush 2.2.4 standalone build (dist/brush.js) from github.com/acamposuribe/p5.brush at commit 43ac6d5a2b96 (2026-10-10, "bump to 2.2.4"; not yet on npm, whose latest is 2.2.3). MIT. Vendored for the Brush lane (reference/BRUSH.md).

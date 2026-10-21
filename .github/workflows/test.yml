@@ -1,0 +1,27 @@
+name: smoke
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: render engine deps
+        working-directory: skills/motion-reel
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: skill frontmatter
+        run: |
+          for f in skills/*/SKILL.md agents/*.md; do
+            head -1 "$f" | grep -q '^---$' || { echo "$f: missing frontmatter"; exit 1; }
+            grep -q '^name: ' "$f" && grep -q '^description: ' "$f" || { echo "$f: needs name and description"; exit 1; }
+          done
+      - name: smoke test
+        run: npm test

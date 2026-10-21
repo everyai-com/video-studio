@@ -1,0 +1,17 @@
+{
+  "name": "motion-reel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The motion-reel department of Video Studio: deterministic seek(t) films with springs, four lanes, beat-synced sound.",
+  "scripts": {
+    "setup": "npx playwright install chromium"
+  },
+  "devDependencies": {
+    "clayzo": "^0.3.16",
+    "playwright": "^1.63.0"
+  },
+  "dependencies": {
+    "@clayzo/animation": "^0.3.16",
+    "@clayzo/webgl-player": "^0.3.16"
+  }
+}

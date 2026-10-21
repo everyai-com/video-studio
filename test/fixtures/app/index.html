@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Acme Projects (fixture)</title>
+<style>
+body{margin:0;font:15px/1.4 -apple-system,Segoe UI,Inter,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#1b1b1f}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;background:#fff;border-bottom:1px solid #e6e6e3}
+h1{font-size:18px;margin:0}main{padding:32px;max-width:900px}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:#2f5bff;color:#fff;cursor:pointer}
+button:hover{background:#1f45d6}
+.card{background:#fff;border:1px solid #e6e6e3;border-radius:12px;padding:18px 20px;margin:12px 0;display:flex;justify-content:space-between}
+form{display:none;gap:8px;margin:16px 0}form.on{display:flex}
+input{font:inherit;padding:10px 12px;border:1px solid #cfcfcb;border-radius:8px;width:320px}
+#toast{visibility:hidden;margin-top:12px;color:#137a3a;font-weight:600}
+</style></head><body>
+<header><h1>Acme Projects</h1><button id="new">New project</button></header>
+<main><form id="f"><input id="name" name="name" placeholder="Project name"><button type="submit">Create</button></form>
+<div id="list"><div class="card"><span>Website refresh</span><span>12 tasks</span></div><div class="card"><span>Onboarding emails</span><span>7 tasks</span></div></div>
+<div id="toast">Created</div></main>
+<script>
+document.getElementById('new').onclick=()=>{document.getElementById('f').classList.add('on');document.getElementById('name').focus();};
+document.getElementById('f').onsubmit=(e)=>{e.preventDefault();const v=document.getElementById('name').value;
+  setTimeout(()=>{const c=document.createElement('div');c.className='card';c.innerHTML='<span></span><span>0 tasks</span>';c.firstChild.textContent=v;
+  document.getElementById('list').prepend(c);document.getElementById('toast').style.visibility='visible';},900);};
+</script></body></html>

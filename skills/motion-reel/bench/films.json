@@ -1,0 +1,4 @@
+{
+  "note": "Pinned films for the regression bench (scripts/bench.mjs). Paths are relative to the folder that holds videos/. Pin finished films of different kinds (UI film, kinetic type, explainer, a Clayzo film, an Anatomy film), then run bench.mjs --update once you have LOOKED at them. Empty until you pin your own.",
+  "films": []
+}

@@ -1,0 +1,12 @@
+node_modules
+.venv/
+.env
+.env.*
+.DS_Store
+productions/
+videos/
+*.wav
+*.npy
+*.bak-*
+.cap-*
+.assemble-*
