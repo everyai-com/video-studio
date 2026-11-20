@@ -51,7 +51,7 @@ for (const rel of films) {
   if (!fs.existsSync(path.join(src, 'timeline.json'))) { console.log(`skip ${rel}: not found`); continue; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), `bench-${slug}-`));
   sh(KIT, 'rsync', ['-a', '--exclude', 'renders', '--exclude', 'review', '--exclude', 'refs', '--exclude', 'node_modules', src + '/', tmp + '/']);
-  for (const f of fs.readdirSync(path.join(SKILL, 'scripts'))) if (f !== 'bench.mjs' && f !== 'init.sh') fs.copyFileSync(path.join(SKILL, 'scripts', f), path.join(tmp, 'scripts', f));
+  for (const f of fs.readdirSync(path.join(SKILL, 'scripts'))) if (f !== 'bench.mjs' && f !== 'init.sh') fs.cpSync(path.join(SKILL, 'scripts', f), path.join(tmp, 'scripts', f), { recursive: true });
   for (const f of ['core.js', 'type.js', 'lib/motion.js']) fs.copyFileSync(path.join(SKILL, 'engine', f), path.join(tmp, 'film', f));
   // anatomy-lane films get the current lane runtime, and their figures are rebuilt against the current kit
   if (fs.existsSync(path.join(tmp, 'film/anatomy.js'))) fs.copyFileSync(path.join(SKILL, 'engine/anatomy.js'), path.join(tmp, 'film/anatomy.js'));

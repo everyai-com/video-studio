@@ -68,8 +68,8 @@ Run each department's own skill for its shots. Read that skill's `SKILL.md` befo
 - **Paid steps** (video/image generation, voice) STOP before spending: say the model, count, price from `treg catalog_get`, and the total. Generate drafts first; finals only for approved shots. Log spend in `studio.json → spend`.
 
 ## 6. Sound
-One sound plan across the film (motion-reel's `reference/AUDIO.md` is the house standard):
-- **Music:** motion-reel synthesizes a score on a measured beat grid inside a reel; for footage-led films use a supplied/licensed track, or generate one via treg (`catalog_search "generate music"`, e.g. Lyria) and measure its grid with `motion-reel/scripts/beats.py` so cuts land on beats.
+One sound plan across the film (motion-reel's `reference/AUDIO.md` is the house standard), owned by the **`sound-engineer` agent** (AUDIO.md §8): spawn it for the music audition and again for the sound pass once picture locks. It gets every sound, judges every take by ear, analyses the mix (`motion-reel/scripts/soundreview.mjs`), scores six criteria to 8+ and reports in `docs/sound_report.md`. You never mix; it never touches picture.
+- **Music:** real recordings by default. The sound engineer auditions three moods (`motion-reel/scripts/audition.mjs`: HeyGen catalog when signed in, Mixkit; never a track an earlier film used) and the user picks; a supplied or licensed track always wins. Measure its grid with `motion-reel/scripts/beats.py` so cuts land on beats. motion-reel's synth score is a scratch draft only.
 - **Voice:** the user's own recording, a Fish Audio voice (MCP), or treg voice. Never on-camera AI speech when narration over picture reads better.
 - **SFX** sit under the music and in its key. The final mix is -14 LUFS, true peak ≤ -1 dBTP (video-finish does this).
 

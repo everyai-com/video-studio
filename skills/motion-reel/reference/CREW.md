@@ -1,4 +1,4 @@
-# Crew mode: director, artists, editor, sound, critic
+# Crew mode: director, artists, editor, sound engineer, critic
 
 A studio's way of making a film, run as agents with hand-offs. Each role owns one artefact and touches nothing else. That way the edit can change without anyone rewriting a shot, and every lane's artist builds their shot in parallel.
 
@@ -7,7 +7,7 @@ A studio's way of making a film, run as agents with hand-offs. Each role owns on
 | **Director** (you, the main agent) | `docs/treatment.md`: the style (reference/STYLES.md, with its `Style:` block and the bans it lifts), logline, the signature moment, the arc, one row per shot (intent, lane, hero move, exact text, hand-off), sound plan, banned list. Approves the cut. | shot code |
 | **Editor** (you, after the director) | `docs/edl.json` (the edit decision list): shot order, length in beats, cut type per hand-off, local marks, SFX, music sections, L-cuts, poster. Compiles it into `timeline.json`. | shot code |
 | **Lane artists** (one subagent per shot, in parallel) | `film/shots/<id>.js` plus their lane's own assets (`anatomy/<name>/`, `clayzo/<shot>/`, brush marks inside the shot file) | the EDL, the timeline, `index.html`, other shots |
-| **Sound designer** (you or a subagent, after picture lock) | `timeline.sfx` gains, `music` (chords, sections), `mix` | picture |
+| **Sound engineer** (the `sound-engineer` subagent: AUDIO.md §8; audition at the beat grid, sound pass after picture lock) | `audio/`, `music`, the EDL's `sfx` gains, nudges and takes (adding or dropping SFX events), `mix`, the shared SFX library, `docs/sound_report.md`, `review/sound/` | picture, marks, cuts, text: timing wishes go in its report |
 | **Critic** (a fresh subagent) | `docs/review_log.md`, scored with `reference/CRITIQUE.md` | anything else |
 
 ## Flow
@@ -25,8 +25,8 @@ A studio's way of making a film, run as agents with hand-offs. Each role owns on
    - `--graph` on each cut: no dead start into a cut, no static run.
    - Then `--reading --audit --verify`.
    - Re-time in `docs/edl.json` (lengthen a hold, move a mark, change a cut), then `compile` and `sync` again. Shots follow, because they read every beat through `S.at()`.
-5. **Sound pass** (gains and sync live in the EDL's `sfx`; a cue takes `nudge` in beats, + later, to sit on its picture without moving its mark — read `review.py`'s `sync.cues` for each hit's visual-minus-audio offset): `music.py`, `beats.py`, `sync.mjs`, `sfx.mjs`, `mix.py` (no WARNING), then `soundcheck.py`.
-6. **Critic rounds** (SKILL.md step 12): fixes go back to the role that owns them. An artist fixes a shot, the editor fixes timing, the sound designer fixes the mix.
+5. **Sound pass** (the sound engineer, AUDIO.md §8). Gains, takes and sync live in the EDL's `sfx`; a cue takes `nudge` in beats (+ later) to sit on its picture without moving its mark (`review.py`'s `sync.cues` has each hit's visual-minus-audio offset). The engineer runs `edl.mjs compile`, `sync.mjs` and `sfx-real.mjs --critique`, then `soundreview.mjs`, and scores and fixes until every score is 8 or more. A timing wish (move a picture to its hit) comes back to the editor.
+6. **Critic rounds** (SKILL.md step 12): fixes go back to the role that owns them. An artist fixes a shot, the editor fixes timing, the sound engineer fixes the sound (resume the same engineer).
 7. Director's pass with the user, then the finals (SKILL.md steps 13–15).
 
 ## Writing a shot

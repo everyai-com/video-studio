@@ -62,11 +62,12 @@
   // springs released on beats (lib/motion.js). presets: snappy | default | heavy   (playful: mascots only)
   const sp = (t, beat, preset = 'default') => step(t - bt(beat), preset);
   const spHit = (t, beat, preset = 'snappy', lead = leadFor(preset)) => step(t - (bt(beat) - lead), preset);   // reads ON the beat
-  // keys: [[beat, value, preset?], ...]; first key = initial value. Retargets keep velocity (superposition).
-  const trk = (t, keys, preset = 'default') => track(t, keys.map(([b, v, p]) => [bt(b), v, p]), preset);
+  // keys: [[beat, value, preset?, v0?], ...]; first key = initial value. Retargets keep velocity (superposition);
+  // v0 (units/s) leaves a key already moving (Motion.track; the cut recipes in ENGINE.md).
+  const trk = (t, keys, preset = 'default') => track(t, keys.map(([b, v, p, v0]) => [bt(b), v, p, v0]), preset);
   function trkObj(t, keys, preset = 'default') {
     const out = {};
-    for (const k of Object.keys(keys[0][1])) out[k] = trk(t, keys.map(([b, v, p]) => [b, v[k] ?? keys[0][1][k], p]), preset);
+    for (const k of Object.keys(keys[0][1])) out[k] = trk(t, keys.map(([b, v, p, v0]) => [b, v[k] ?? keys[0][1][k], p, v0 && v0[k]]), preset);
     return out;
   }
   // 1 inside [b0, b1) with spring edges
@@ -120,16 +121,32 @@
   }
   // 2D transforms only, and no will-change: a composited layer (translate3d / will-change / 3D rotate) keeps a cached
   // raster whose pixels depend on which frame was painted before, which breaks seek(t) determinism (render --verify).
+  // Chromium also treats a new transform as unchanged when every 2x2 entry moves by < 1e-4 and the translation by
+  // <= 0.01 px (measured), and keeps painting the previous matrix: a settling spring then paints frame t differently
+  // after a forward walk than cold. So the matrix is written on a grid coarser than that tolerance (entries on 2^-13,
+  // translation on 1/64 px): two frames either share a matrix exactly or differ enough for Chromium to take the change.
+  // Transform-only and opacity-only changes take Chromium's fast paths, which keep what was built for the old value's
+  // kind: the descendants' sub-pixel snapping (a pure translation keeps a fractional layout offset, scale or rotate
+  // snaps it; a spring overshooting out of identity lands content ~0.8 px off) and the opacity group (a card faded in
+  // still blends its shadow through it at opacity 1). So each kind also sets a property with no visual effect, and a
+  // change of kind is never transform- or opacity-only: `contain: style` while the matrix scales or rotates, and on
+  // HTML elements `transform-box: stroke-box` (the border box, as by default) while opacity < 1.
   const TF = ['x', 'y', 's', 'sx', 'sy', 'r'];
+  const qm = (v) => Math.round(v * 8192) / 8192, qt = (v) => Math.round(v * 64) / 64;
   function commit() {
     for (const e of REG) {
       const p = Object.assign({}, e._base, OVER.get(e) || {});
       const st = {};
       if (TF.some((k) => p[k] != null)) {
-        const s = p.s ?? 1;
-        st.transform = `translate(${(p.x || 0).toFixed(2)}px, ${(p.y || 0).toFixed(2)}px) rotate(${(p.r || 0).toFixed(3)}deg) scale(${(s * (p.sx ?? 1)).toFixed(5)}, ${(s * (p.sy ?? 1)).toFixed(5)})`;
+        const s = p.s ?? 1, kx = s * (p.sx ?? 1), ky = s * (p.sy ?? 1), r = (p.r || 0) * Math.PI / 180, c = Math.cos(r), n = Math.sin(r);
+        const a = qm(kx * c), b = qm(kx * n), cc = qm(-ky * n), d = qm(ky * c);
+        st.transform = `matrix(${a}, ${b}, ${cc}, ${d}, ${qt(p.x || 0)}, ${qt(p.y || 0)})`;
+        if (a !== 1 || b !== 0 || cc !== 0 || d !== 1) st.contain = 'style';
       }
-      if (p.o < 0.999) st.opacity = String(Math.max(0, p.o).toFixed(4));
+      if (p.o < 0.999) {
+        st.opacity = String(Math.max(0, p.o).toFixed(4));
+        if (!(e instanceof SVGElement)) st.transformBox = 'stroke-box';
+      }
       if (p.o <= 0.001 || p.hide) st.visibility = 'hidden';
       if (p.clip) st.clipPath = p.clip;
       if (p.filter) st.filter = p.filter;

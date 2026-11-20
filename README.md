@@ -31,6 +31,7 @@ Launch reels, explainers, product demos, UGC ads, cinematic brand films, Shorts/
 | `screen-demo` | Your real web app, scripted as steps, recorded at 2×, composed with a spring camera that pushes in on every action, a smooth cursor, and waits squeezed out |
 | `video-finish` | Cut lists to masters (one lossy encode), word-timed captions with real fonts, spring reframing to 9:16, VO + ducked music + SFX at -14 LUFS, poster as frame 0, QC, per-platform delivery |
 | `video-critic` | An agent that scores every draft on 10 criteria with timestamped evidence and names the three fixes that matter most |
+| `sound-engineer` | An agent that owns the sound: music audition, a real recording on every cue, every take judged by ear, the mix analysed and scored to 8+ on six criteria |
 
 Third-party departments are installed from their own repositories, never copied: [`anatomy`](https://github.com/wheresryan22/anatomy), [Clayzo skills](https://github.com/clayzo/agent-skills), [`make-ugc` + `treg`](https://github.com/superdesigndev/treg), [`remotion-best-practices`](https://github.com/remotion-dev/skills), and Cardboard if you edit there. If one is missing, the studio routes around it.
 
@@ -99,6 +100,7 @@ skills/
   screen-demo/         record.mjs + compose.mjs
   video-finish/        assemble, transcribe, captions, reframe, sheet, qc, deliver
 agents/video-critic.md
+agents/sound-engineer.md
 install.sh             one-command install
 test/smoke.mjs         end-to-end test of every department (npm test)
 ```

@@ -14,7 +14,7 @@ Fill every field before building. `?` means "ask the user". A default is used on
 | Brand colours | ? | measured from the site (capture.mjs) → one accent |
 | Fonts | ? | the site's own faces (capture.mjs downloads them) |
 | Reference film | ? | none: rhythm from the house rules |
-| Music | ? | `synth` (scripts/music.py) or a supplied file path |
+| Music | ? | three moods for the audition (AUDIO.md §1), or a supplied file path; `synth` only on request |
 | Voiceover | ? | none, or Fish Audio (voice id / name) |
 | CTA / end card | ? | "Try it at <domain>" |
 | Must show | ? | the 3 features the site leads with |

@@ -21,7 +21,8 @@ mkdir -p "$DEST"/film/lib "$DEST"/scripts "$DEST"/docs "$DEST"/audio/vo "$DEST"/
 cp "$SKILL"/engine/index.html "$SKILL"/engine/core.js "$SKILL"/engine/type.js "$SKILL"/engine/film.js "$SKILL"/engine/clayzo-data.js "$SKILL"/engine/anatomy.js "$SKILL"/engine/anatomy-data.js "$SKILL"/engine/brush.js "$SKILL"/engine/crew.js "$DEST"/film/
 mkdir -p "$DEST"/film/vendor && cp "$SKILL"/engine/vendor/* "$DEST"/film/vendor/
 cp "$SKILL"/engine/lib/motion.js "$SKILL"/engine/lib/motion.test.js "$DEST"/film/lib/
-for f in render.mjs render-worker.mjs sync.mjs sfx.mjs capture.mjs inspect.mjs whatships.mjs beats.py music.py vo.py mix.py review.py preset.mjs clayzo.mjs clayzo-kit.mjs anatomy.mjs soundcheck.py edl.mjs; do cp "$SKILL/scripts/$f" "$DEST/scripts/"; done
+for f in render.mjs render-worker.mjs sync.mjs sfx.mjs capture.mjs inspect.mjs whatships.mjs beats.py music.py vo.py mix.py review.py preset.mjs clayzo.mjs clayzo-kit.mjs anatomy.mjs soundcheck.py edl.mjs audition.mjs audition_measure.py sfx-real.mjs sfxlib.mjs ears.py soundreview.mjs; do cp "$SKILL/scripts/$f" "$DEST/scripts/"; done
+mkdir -p "$DEST"/scripts/lib && cp "$SKILL"/scripts/lib/hf.mjs "$DEST"/scripts/lib/
 mkdir -p "$DEST"/scripts/clayzo-templates && cp "$SKILL"/templates/clayzo/*.mjs "$DEST"/scripts/clayzo-templates/
 mkdir -p "$DEST"/scripts/anatomy-templates && cp "$SKILL"/templates/anatomy/*.js "$DEST"/scripts/anatomy-templates/
 mkdir -p "$DEST"/scripts/crew-templates && cp "$SKILL"/templates/crew/* "$DEST"/scripts/crew-templates/
@@ -44,6 +45,12 @@ node --input-type=module -e "await import('@clayzo/animation/authoring')" 2>/dev
   || echo "WARN: Clayzo shots need @clayzo/animation here → npm i @clayzo/animation && npm i -D clayzo (or npx clayzo@latest init)"
 python3 -c "import numpy, scipy, soundfile, librosa, PIL" 2>/dev/null \
   || echo "WARN: python deps missing → pip install numpy scipy soundfile librosa pillow"
+# real sound (AUDIO.md §1–2): HyperFrames media-use for the HeyGen catalog, earshot + real-sound + real-sfx, the shared SFX library
+[ -f "$HOME/.claude/skills/media-use/audio/scripts/lib/heygen.mjs" ] || echo "WARN: HyperFrames skills missing → npx hyperframes skills update (then the user signs in: npx hyperframes auth login)"
+[ -x "${EARSHOT:-$HOME/tools/earshot/.venv/bin/earshot}" ] || echo "WARN: earshot missing (music is not ranked by ear) → github.com/Leonxlnx/earshot into ~/tools/earshot"
+[ -f "${REAL_SFX_DIR:-$HOME/tools/clipwing-skills/skills/real-sfx}/scripts/from_cues.py" ] || echo "WARN: real-sfx missing → SFX fall back to the synth (scripts/sfx.mjs)"
+[ -f "${MOTION_REEL_HOME:-$HOME/.motion-reel}/sfx/mixkit/catalog.json" ] || echo "WARN: no shared SFX library yet → node scripts/sfxlib.mjs grow"
+[ -f "$HOME/.claude/agents/sound-engineer.md" ] || echo "NOTE: no sound-engineer agent → cp $SKILL/agents/sound-engineer.md ~/.claude/agents/ (or video-studio's install.sh); AUDIO.md §8 is its brief"
 node film/lib/motion.test.js >/dev/null && echo "motion.js tests pass"
 node scripts/sync.mjs >/dev/null && echo "film/data.js written (nominal grid until beats.json exists)"
 echo "next: SKILL.md step 2: inspiration + directions (docs/inspiration.md), then talk with the user"

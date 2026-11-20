@@ -5,7 +5,7 @@ Apply these in every project, including one with no CLAUDE.md. A project's CLAUD
 ## Route
 - Build every film from scratch in this engine. Opus writing it fresh gives more original work than framework templates.
 - Clayzo is the kit's second renderer, not an outside framework: use it without asking wherever [CLAYZO.md](CLAYZO.md) puts a shot in its lane (glass, logo endings, callouts, reveals with a front, graphic systems, shaders, 2.5D). Author it with `clayzo-kit.mjs` only, so its springs, beats and tokens are the film's. Never redraw real UI in Clayzo.
-- Don't use Remotion, Hyperframes or other video frameworks by default. Propose one only when it is clearly better for the job (the client edits it in that tool later, a data-driven template re-rendered many times, a library only it has). Give the reason and wait for a yes.
+- Don't use Remotion, Hyperframes or other video frameworks as the film's engine by default. Propose one only when it is clearly better for the job (the client edits it in that tool later, a data-driven template re-rendered many times, a library only it has, copying a reference video 1:1 with `/reverse-any-video`). Give the reason and wait for a yes. HyperFrames' media and measuring tools are part of this kit and need no yes (reference/HYPERFRAMES.md).
 
 ## Render contract
 - The film is a pure function of time. `window.seek(t)` paints frame t, in any order, cold or after any other frame.
@@ -77,11 +77,12 @@ Apply these in every project, including one with no CLAUDE.md. A project's CLAUD
 - Every scene's type is animated on every frame it is registered. Anything registered visible leaks outside its window.
 
 ## Sound
-- Score and SFX are synthesized in code unless a track is supplied (`music.py`, `sfx.mjs`). Synth music is fine for drafts and internal reels; for client finals, offer a licensed royalty-free or supplied track and retime the marks onto its downbeats. Fading the audio in and out is fine (the no-fade rule is about picture).
+- Music and SFX are real recordings, chosen for this film (AUDIO.md §0–2). Music: the user picks from an audition of three different moods (`audition.mjs`: HeyGen's catalog on the sign-in, Mixkit without it, ranked by earshot), never a track an earlier film used, cut at bar lines so its drop lands on the film's (real-sound). SFX: real-sfx puts a library recording on every cue, rotating takes (`sfx-real.mjs`). The synth score and synth SFX (`music.py`, `sfx.mjs`) are a scratch draft or the user's explicit choice, never the default. A supplied track always wins. Fading the audio in and out is fine (the no-fade rule is about picture).
 - Every hit sits on the measured beat grid (`beats.json`), and every SFX event is declared in `timeline.json` `sfx`.
 - The mix sits at -14 LUFS integrated with true peak ≤ -1 dBTP (`mix.py`).
 - Voiceover is cut into phrases and each phrase is placed on a beat. Never speed up a whole take.
-- **Music and effects are one piece.** Pitched effects are tuned to the chord under them (`sync.mjs` does it for the synth score; set `music.key` for a supplied track). Effects sit under the music, not on top: typing and other repeated little sounds stay well in the background, and nothing is harsh or spiky. `mix.py` measures every cue and must print no sfx WARNING.
+- **A dedicated sound engineer owns the sound** (the `sound-engineer` subagent, AUDIO.md §8): the music audition, a real take on every cue, every take judged by ear, `soundreview.mjs` analysed and scored to 8+ on six criteria. Nothing ships with a blocker in `review/sound/report.md`. The director never mixes; the engineer never touches picture.
+- **Music and effects are one piece.** Pitched effects are tuned to the chord under them (`sync.mjs` does it for the synth score; set `music.key` for a supplied track). Effects sit under the music, not on top: typing and other repeated little sounds stay well in the background, and nothing is harsh or spiky. `mix.py` measures every cue and must print no sfx WARNING. Under a real track: fewer, bigger hits (no typing ticks, runs cut to first and last, at most 1.5 primary hits per second), the SFX bus set as loud as the limits allow (`mix.sfx: "auto"`), and a 3 dB music dip under each primary hit (`mix.duck_sfx`), AUDIO.md §2.
 
 ## Privacy (everything captured can end up in a public video)
 - Never carry secrets, API keys, tokens, internal hostnames or URLs, real customer or user names, email addresses, phone numbers or other personal data into the plan, the film, the share copy or any still. `capture.mjs` and `inspect.mjs` print `PRIVACY` flags; resolve every one.

@@ -91,5 +91,6 @@ function wav(path, chans) {   // 32-bit float WAV
 }
 fs.mkdirSync('audio', { recursive: true });
 wav('audio/sfx.wav', [L, R]);
+fs.rmSync('audio/sfx.source', { force: true });   // synth: soundcheck.py's strict 6 ms crest limit
 let pk = 0; for (let i = 0; i < N; i++) pk = Math.max(pk, Math.abs(L[i]), Math.abs(R[i]));
 console.log(`audio/sfx.wav  ${cues.length} cues  ${duration}s  peak ${(20 * Math.log10(pk + 1e-12)).toFixed(1)} dBFS`);

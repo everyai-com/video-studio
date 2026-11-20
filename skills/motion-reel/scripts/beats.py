@@ -8,6 +8,9 @@
 #             strong hit within ±8 ms, else the grid. Covers the whole file.
 #   downbeats every 4th beat; phase 0–3 chosen by sustained 20–150 Hz energy after the beat (bar-level bass roots).
 # With --stem (a drums/kick stem of the same music) hits and beats are measured on the stem, downbeats on the mix.
+# With --grid audio/music_grid.json (written by audition.mjs pick after a bar-line edit: {bpm, offset}) the grid is
+# known by construction — every film bar starts on a source downbeat — so it is used as is (phase 0); hits are
+# still measured, and beats still snap to a strong hit within ±8 ms.
 import json, sys, os
 import numpy as np, librosa
 from scipy.signal import butter, sosfilt
@@ -16,6 +19,9 @@ args = sys.argv[1:]
 stem = None
 if '--stem' in args:
     i = args.index('--stem'); stem = args[i + 1]; del args[i:i + 2]
+KNOWN = None
+if '--grid' in args:
+    i = args.index('--grid'); KNOWN = json.load(open(args[i + 1])); del args[i:i + 2]
 PATH = args[0] if args else 'audio/music.wav'
 TL = json.load(open('timeline.json')) if os.path.exists('timeline.json') else {}
 HINT = float(TL.get('bpm', 120))
@@ -68,6 +74,8 @@ for tol in (0.03, 0.015, 0.008):
     elif m.any(): t0 += float(np.median(d[m]))
 t0 -= np.floor((t0 + 0.03) / period) * period
 phase_corr = float(t0 - t_start)
+if KNOWN:
+    period, t0, phase_corr = 60 / float(KNOWN['bpm']), float(KNOWN.get('offset', 0)), 0.0
 grid = np.arange(t0, dur - 0.02, period)
 if grid[0] < -0.001: grid = grid[1:]
 beats, snapped = [], 0
@@ -86,7 +94,7 @@ def low_at(t):
     return float(low[f0:f1].mean())
 scores = np.array([np.mean([low_at(beats[i]) for i in range(p, len(beats), 4)]) for p in range(4)])
 scores = scores / scores.max()
-phase = int(np.argmax(scores))
+phase = 0 if KNOWN and not KNOWN.get('phase_low') else int(np.argmax(scores))   # an ambiguous source grid: the bass decides
 downbeats = beats[phase::4]
 
 out = {

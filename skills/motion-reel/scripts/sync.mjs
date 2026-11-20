@@ -3,7 +3,7 @@
 //
 // Beat → seconds uses the MEASURED grid (beats.json). Before the music exists it falls back to a nominal grid from
 // timeline.bpm, so the film can be blocked out early. A cue lands on the nearest measured hit within ±40 ms of its
-// beat time, otherwise on the beat itself. sfx events: { at: beat|mark, type, gain?, pitch?, pan?, what }
+// beat time, otherwise on the beat itself. sfx events: { at: beat|mark, type, gain?, pitch?, pan?, what, take?, nudge? }
 // Repeats: { at, to, every: beats, ... } expands to one cue per step (typing ticks, rolls).
 //
 // SFX in the music's key: with the synth score (or music.key set for a supplied track, e.g. "Am", "Eb"), every pitched
@@ -70,9 +70,10 @@ for (const ev of TL.sfx || []) {
   } else events.push({ ...ev, mark: typeof ev.at === 'string' ? ev.at : null });
 }
 const cues = events.map((ev) => {
-  const beat = beatOf(ev.at), target = beatTime(beat);
+  // nudge: the sound engineer's offset in beats (+ later) to sit a hit on its picture; a nudged cue is not snapped back
+  const beat = beatOf(ev.at) + (ev.nudge || 0), target = beatTime(beat);
   let best = null;
-  for (const h of G.hits || []) { const d = Math.abs(h.t - target); if (d <= 0.04 && (!best || d < Math.abs(best.t - target))) best = h; }
+  if (!ev.nudge) for (const h of G.hits || []) { const d = Math.abs(h.t - target); if (d <= 0.04 && (!best || d < Math.abs(best.t - target))) best = h; }
   const t = best ? best.t : target;
   const jitter = +(0.94 + rnd() * 0.12).toFixed(3), pan = ev.pan ?? +((rnd() - 0.5) * 0.5).toFixed(3);
   const tuned = ev.pitch == null ? tune(ev.type, beat) : null;
@@ -81,6 +82,7 @@ const cues = events.map((ev) => {
     t: +t.toFixed(5), type: ev.type, gain: ev.gain ?? 0.8,
     pitch: ev.pitch ?? (tuned ? tuned.pitch : jitter), note: tuned ? tuned.note : null, pan,
     beat, mark: ev.mark, snapped_to_hit: !!best, snap_ms: +((t - target) * 1000).toFixed(2), what: ev.what || '',
+    take: ev.take,   // a recording the sound engineer pinned (sfx-real.mjs); undefined is left out of cues.json
   };
 }).filter((c) => c.t < TL.duration).sort((a, b) => a.t - b.t);
 fs.writeFileSync('cues.json', JSON.stringify({ sr: 48000, duration: TL.duration, measured, cues }, null, 1));

@@ -34,8 +34,8 @@ import { createRequire } from 'node:module';
 
 const ROOT = process.cwd();
 const require = createRequire(path.join(ROOT, 'package.json'));
-let chromium;
-try { ({ chromium } = require('playwright')); } catch {
+let chromium;   // --mux only runs ffmpeg, so a film folder without playwright can still re-mux its renders
+if (!process.argv.includes('--mux')) try { ({ chromium } = require('playwright')); } catch {
   console.error('playwright not found from this project. Run: npm i -D playwright && npx playwright install chromium'); process.exit(1);
 }
 

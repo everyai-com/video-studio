@@ -50,7 +50,9 @@ Change it, then run `node scripts/sync.mjs`. The film and the SFX both read it, 
 | `C.bt(beatOrMark)` / `C.beatAt(t)` | beat ↔ seconds on the measured grid |
 | `C.sp(t, beat, preset)` | 0→1 spring released on a beat (motion with no sound) |
 | `C.spHit(t, beat, preset)` | same, but led so it READS on the beat (anything with an SFX or VO hit) |
-| `C.trk(t, [[beat, v, preset?], …])` / `C.trkObj` | value with several targets. Retargets keep velocity |
+| `C.trk(t, [[beat, v, preset?, v0?], …])` / `C.trkObj` | value with several targets. Retargets keep velocity; `v0` (units/s) leaves that key already moving (seams below, hand-offs from a `C.seg` push) |
+| `Motion.kick(τ, v0, preset)` | a spring released AT its target with velocity v0: 0 → swings out → 0. What a `v0` key adds |
+| `Motion.trackV(t, keys, preset?)` / `Motion.omega(preset)` | closed-form velocity of `Motion.track` (at a key's own time: the speed it leaves with) · ω = 2π/response, rad/s |
 | `C.win(t, b0, b1)` | 1 inside [b0, b1) with spring edges |
 | `C.seg(t, b0, b1)` + `C.ease.*` | linear progress. Only for typing, scrolls, slow pushes, push-throughs |
 | `Motion.indicator(t, stops)` | bar/underline between stops: the leading edge is stiffer, so it stretches and settles |
@@ -107,6 +109,52 @@ C.check('name fully on screen on the poster', 'poster', () => C.shown(S.title.el
 C.probe('camera zoom', () => S.fig.state.zoom);                                                          // a curve for --graph
 ```
 `when`: a beat or mark (the first frame at or after it), `[from, to]` (every frame), or `'all'`. `fn` returns a boolean, or a number judged by `{ eq, near, tol, min, max }`. `C.shown(el)`: fully in frame, visible, opacity ≥ 0.95. `--audit` prints each FAIL with its frame and value and exits non-zero. Elements with `data-probe="name"` are graphed by `--graph` without a declaration.
+
+## Seams that carry speed (M1, M2)
+About 80 % of the seams in HeyGen's 20 launch films are these two moves (`research/hyperframes/LAUNCHES.md` §3).
+Both cut while the outgoing motion is at top speed, and the incoming shot leaves the cut already moving at that speed.
+A spring released at rest can't start moving; a `track()` key with `v0` can: `[t, value, preset, v0]` adds
+`Motion.kick`, a spring released at its target with velocity v0.
+- **Exit:** release a spring at rest toward an off-frame target 1/ω before the cut. At ζ = 1 (`heavy`) that is its
+  top speed: 80 ms in, 26.4 % of the way, moving at 0.368·D·ω. Read the speed with `Motion.trackV`, not by hand.
+- **Entry:** start v/ω beyond rest and kick with v. On `heavy` that is the pure exponential X0·e^(−ωτ): it leaves the
+  cut at exactly the exit's speed and lands with no overshoot (within 1 px about 0.5 s later).
+- The cut is a scene boundary (`from: 'cut'`, `pre: 0`), so motion-blur sub-frames never straddle it. Keys are in
+  seconds (`C.bt`), so these use `Motion.track` directly.
+- **Check:** probe the speed and run `render.mjs --graph a,b` across the cut. It peaks on the cut and decays with no
+  dip. An entry from rest (no `v0`) drops to 0 on the cut frame: that is the dead stop this removes.
+
+**M1 Cut-the-curve.** A directional seam: the card leaves left, the next one arrives from the right at the same speed.
+```js
+const P = 'heavy', w = Motion.omega(P), tc = C.bt('cut');
+const OUT = [[0, 0], [tc - 1 / w, -W * 0.8, P]];          // at rest → off-frame; the cut lands at τ = 1/ω, top speed
+const v = Motion.trackV(tc, OUT);                            // the cut speed, px/s (≈ −7100 for W = 1920)
+const IN = [[0, -v / w], [tc, 0, P, v]];                     // v/ω on the far side (565 px), kicked with v
+const blur = (vx) => { const b = Math.min(24, Math.abs(vx) / 200); return b > 0.05 ? `blur(${b.toFixed(2)}px)` : undefined; };
+// outgoing scene: put(S.card, { x: Motion.track(t, OUT), filter: blur(Motion.trackV(t, OUT)) });
+// incoming scene: put(S.card, { x: Motion.track(t, IN), filter: blur(Motion.trackV(t, IN)) });
+```
+Blur is min(cap, |v|/200) (their 02-bouncy-ui): it peaks on the frames either side of the cut and is gone as the
+entry lands. Flip the sign of D for the other direction. For HeyGen's short throw (the card moves 13 % of its width,
+then the hard cut), D ≈ half the card's width.
+
+**M2 Zoom-through blur swap.** Spring log(scale), never scale: out to 1.2 at the cut, in from 0.78 settling to 1.
+```js
+const P = 'heavy', w = Motion.omega(P), tc = C.bt('cut'), S_CUT = 1.2;    // 0.8 for the inverse (enters from 1.36)
+const OUT = [[0, 0], [tc - 1 / w, Math.log(S_CUT) / Motion.step(1 / w, P), P]];   // ln s reaches ln S_CUT on the cut
+const v = Motion.trackV(tc, OUT);                                          // d ln s/dt on the cut (3.19/s)
+const IN = [[0, -v / w], [tc, 0, P, v]];                                   // enters at s = e^(−v/ω) = 0.776, kicked
+const K = 20 / Math.abs(v);                                                // blur px per |d ln s/dt|: 20 px on the cut
+function zoom(t, keys, out) {                                              // the same spring drives scale, blur, opacity
+  const L = Motion.track(t, keys), p = C.clamp(out ? L / Math.log(S_CUT) : 1 - L / keys[0][1]);
+  return { s: Math.exp(L), o: out ? 1 - 0.85 * p : 0.15 + 0.85 * p, b: Math.min(24, K * Math.abs(Motion.trackV(t, keys))) };
+}
+// S.shot: a full-frame wrapper with transform-origin: 50% 50%, in each scene
+// outgoing: const z = zoom(t, OUT, true);  put(S.shot, { s: z.s, o: z.o, filter: z.b > 0.05 ? `blur(${z.b.toFixed(2)}px)` : undefined });
+// incoming: const z = zoom(t, IN, false);  (same put)
+```
+Opacity is the same spring's progress with a 0.15 floor, so it moves with scale and blur and is never a pure fade.
+On `heavy` it can't overshoot. In the inverse version (S_CUT = 0.8) both sides shrink, so the direction carries.
 
 ## Patterns that fixed real problems
 - **Hook on frame 0:** release word 0 at a negative beat (`[-0.4, …]`) so frame 0 already reads.

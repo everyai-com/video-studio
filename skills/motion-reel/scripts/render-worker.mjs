@@ -57,7 +57,9 @@ export function decodePNG(buf) {
   return out;
 }
 
-export const BROWSER_ARGS = ['--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none', '--disable-gpu-vsync'];
+// --disable-partial-raster: a dirty tile is re-rastered whole. With partial raster Chromium redraws only the invalidated
+// rect, and anti-aliased edges just outside it (moving SVG paths, rounded caps) keep the previous frame's pixels.
+export const BROWSER_ARGS = ['--force-color-profile=srgb', '--disable-lcd-text', '--font-render-hinting=none', '--disable-gpu-vsync', '--disable-partial-raster'];
 
 /** Open the film in a page of `browser`. Returns { page, png(t), secOf(mark), W, H, DUR, FPS, CUTS, BEATS }. */
 export async function openFilmPage(browser, url, W, H, log = console.log) {

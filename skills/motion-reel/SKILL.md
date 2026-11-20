@@ -1,6 +1,6 @@
 ---
 name: motion-reel
-description: Produce a beat-synced product launch reel / showreel / promo / explainer video in code, from scratch with Opus (no Remotion or Hyperframes by default). It starts with inspiration (What Ships references) and a conversation about 2–3 directions, then captures the product's real brand assets, writes a style guide, measures the beat grid, and gets a shotlist and a storyboard approved. It then builds a deterministic seek(t) film with springs across four lanes (engine for real UI and type; Clayzo for glass, logo endings, callouts and shaders; Anatomy for crafted isometric objects that assemble, operate and explode; Brush for pencil, ink and watercolour that draw themselves), in any of 50 named styles from its director's catalogue, and for bigger films runs as a crew (director's treatment, editor's EDL, one artist subagent per shot), runs 3+ scored critique rounds to 8+ and a director's pass with the user, and renders H.264 with music, SFX and optional Fish Audio voiceover in 16:9, 1:1, 4:5 and 9:16. Use when the user asks for a launch video, product reel, motion reel, showreel, promo, sizzle, explainer or social ad for a product, URL or codebase, or says "motion-reel".
+description: Produce a beat-synced product launch reel / showreel / promo / explainer video in code, from scratch with Opus (no Remotion or Hyperframes by default). It starts with inspiration (What Ships references) and a conversation about 2–3 directions, then captures the product's real brand assets, writes a style guide, measures the beat grid, and gets a shotlist and a storyboard approved. It then builds a deterministic seek(t) film with springs across four lanes (engine for real UI and type; Clayzo for glass, logo endings, callouts and shaders; Anatomy for crafted isometric objects that assemble, operate and explode; Brush for pencil, ink and watercolour that draw themselves), in any of 50 named styles from its director's catalogue, and for bigger films runs as a crew (director's treatment, editor's EDL, one artist subagent per shot), runs 3+ scored critique rounds to 8+ and a director's pass with the user, and renders H.264 with real music the user picks from a three-mood audition (HeyGen catalog via HyperFrames, Mixkit; ranked by earshot; never a track an earlier film used; cut at bar lines by real-sound), real SFX on every cue (real-sfx, rotating takes from a shared library), all owned by a dedicated sound-engineer subagent that judges every take by ear and scores the sound to 8+, and optional Fish Audio voiceover in 16:9, 1:1, 4:5 and 9:16. Use when the user asks for a launch video, product reel, motion reel, showreel, promo, sizzle, explainer or social ad for a product, URL or codebase, or says "motion-reel".
 ---
 
 # Motion reel
@@ -8,7 +8,7 @@ description: Produce a beat-synced product launch reel / showreel / promo / expl
 A film is a pure function of time. `window.seek(t)` paints frame t in headless Chromium, and ffmpeg encodes it. Picture and sound share one `timeline.json` in beats on a measured grid.
 
 **Read before building:** [reference/RULES.md](reference/RULES.md) (route, contract, look, rhythm, motion, sound, process).
-**Also here:** [reference/ENGINE.md](reference/ENGINE.md) (engine API, patterns, commands), [reference/CLAYZO.md](reference/CLAYZO.md) (the second renderer: when to use it, everything it can do, the workflow), [reference/ANATOMY.md](reference/ANATOMY.md) (the third lane: physical objects as crafted isometric figures that assemble, tumble, operate and explode), [reference/BRUSH.md](reference/BRUSH.md) (the fourth lane: pencil, ink, marker, watercolour and hatching that draw themselves on the beat), [reference/CREW.md](reference/CREW.md) (crew mode: director's treatment, editor's EDL, one artist subagent per shot), [reference/STYLES.md](reference/STYLES.md) (the director's catalogue: 50 visual styles, how to pick one, how to build each in these lanes, which bans a declared style lifts), [reference/AUDIO.md](reference/AUDIO.md) (music, grid, SFX, VO, mix), [reference/CRITIQUE.md](reference/CRITIQUE.md) (critic prompt).
+**Also here:** [reference/ENGINE.md](reference/ENGINE.md) (engine API, patterns, commands), [reference/CLAYZO.md](reference/CLAYZO.md) (the second renderer: when to use it, everything it can do, the workflow), [reference/ANATOMY.md](reference/ANATOMY.md) (the third lane: physical objects as crafted isometric figures that assemble, tumble, operate and explode), [reference/BRUSH.md](reference/BRUSH.md) (the fourth lane: pencil, ink, marker, watercolour and hatching that draw themselves on the beat), [reference/CREW.md](reference/CREW.md) (crew mode: director's treatment, editor's EDL, one artist subagent per shot), [reference/STYLES.md](reference/STYLES.md) (the director's catalogue: 50 visual styles, how to pick one, how to build each in these lanes, which bans a declared style lifts), [reference/AUDIO.md](reference/AUDIO.md) (music audition, grid, real SFX, VO, mix), [reference/HYPERFRAMES.md](reference/HYPERFRAMES.md) (the HyperFrames skills and tools this kit uses, and the moves learned from HeyGen's launch films), [reference/CRITIQUE.md](reference/CRITIQUE.md) (critic prompt).
 **Toolchain:** node + playwright (chromium), Clayzo (`@clayzo/animation` + the `clayzo` CLI; `npx clayzo@latest init` once per project root), the anatomy kit for physical objects (`npx skills add wheresryan22/anatomy -g`), ffmpeg, yt-dlp, python3 with numpy, scipy, soundfile, librosa and pillow. `init.sh` checks them.
 
 ## How this skill works with the user
@@ -60,7 +60,7 @@ Parallel sessions may run the same brief. `init.sh` refuses an existing folder, 
 For the chosen reference, write a scene-by-scene breakdown: time, shot length, what's on screen, transition, camera, how type enters and exits. Show it and ask: "Is this how you see it?" Fix it until the user confirms. This becomes §3 of the style guide. Take the grammar, never the content, logos, characters, copy or palette.
 
 ## 4. Intake
-Fill `brief.md` (template in `templates/`): one-line promise and feeling, hook, the 3 must-shows, CTA, duration, formats, colours and fonts (default: measured from the site), music (synth draft; a licensed track or a supplied file for client finals), voiceover (Fish Audio voice or none), and must-avoid. Ask only for what the preset and the conversation haven't answered, in ONE round.
+Fill `brief.md` (template in `templates/`): one-line promise and feeling, hook, the 3 must-shows, CTA, duration, formats, colours and fonts (default: measured from the site), music (three moods for the audition, or the user's own track; synth only if they ask), voiceover (Fish Audio voice or none), and must-avoid. Ask only for what the preset and the conversation haven't answered, in ONE round.
 
 ## 5. Assets
 ```
@@ -80,8 +80,9 @@ Write `docs/style_guide.md` from the template: palette (measured hex and source)
 
 ## 7. Beat grid
 Set the bpm, duration and marks in `timeline.json`. Then:
-- **Synth music:** `python3 scripts/music.py`, then `python3 scripts/beats.py audio/music.wav --stem audio/drums.wav`.
-- **Supplied or licensed track:** copy it to `audio/music.wav`, then `python3 scripts/beats.py audio/music.wav`. Put the marks on its downbeats.
+- **Music audition (default), by the sound engineer** (a subagent: `sound-engineer`, AUDIO.md §8): it writes three genuinely different moods (none from the last films' genres: `audition.mjs ledger`), runs `node scripts/audition.mjs search --mood … --mood … --mood …` and returns the shortlist with its recommendation. **STOP:** send the previews and the options table, the user picks (AskUserQuestion). Then `node scripts/audition.mjs pick <n>` (a bar-line edit with the track's drop on the film's drop section) and `python3 scripts/beats.py audio/music.wav --grid audio/music_grid.json`. Put the marks on its downbeats.
+- **Supplied track:** copy it to `audio/music.wav`, then `python3 scripts/beats.py audio/music.wav`. Put the marks on its downbeats.
+- **Synth (scratch, or on request):** `python3 scripts/music.py`, then `python3 scripts/beats.py audio/music.wav --stem audio/drums.wav`.
 
 Then run `node scripts/sync.mjs`. Details: AUDIO.md §1.
 
@@ -127,7 +128,7 @@ For a film with `"loop": true`: `node scripts/render.mjs --verify-loop --all` mu
 
 ## 12. Critique loop: at least 3 rounds, until every score is ≥ 8
 Each round:
-1. `node scripts/clayzo.mjs all --draft` (only if the film has Clayzo shots; it skips unchanged ones), then `node scripts/sfx.mjs && python3 scripts/mix.py` (draft sound, so sync can be scored)
+1. `node scripts/clayzo.mjs all --draft` (only if the film has Clayzo shots; it skips unchanged ones), then `node scripts/sfx-real.mjs && python3 scripts/mix.py` (draft sound, so sync can be scored; `node scripts/sfx.mjs` only if real-sfx is missing)
 2. `node scripts/render.mjs --sheet --all && node scripts/render.mjs --draft --all && node scripts/render.mjs --reading --all && node scripts/render.mjs --audit --all`, plus `--verify-loop --all` for a loop (fix every SHORT line and every audit FAIL before the critic sees them, or mark true texture `data-texture`). Declare the film's promises as `C.check` as you build them (ENGINE.md "Assertions and probes"): counts, readouts, landings, what's on screen on the poster.
    For any move you're unsure of, `node scripts/render.mjs --graph a,b` (speed graph: linear runs, dead starts and stops, static holds) and `--onion a,b` (spacing), and LOOK at them.
 3. `python3 scripts/review.py <N> --draft`, then `node scripts/render.mjs --range a,b` (about 0.5 s) around each fast moment in `metrics.json`, so the critic judges the motion blur that will ship (drafts have none)
@@ -142,15 +143,15 @@ Send the user `renders/draft_<fmt>.mp4` (SendUserFile if available), the contact
 ## 14. Final render, SFX, mix, all formats
 1. **Poster:** set `timeline.poster` to the settled signature-moment frame (text fully in, not mid-transition), run `node scripts/render.mjs --poster --all` and LOOK at `renders/poster_<fmt>.jpg` at 360 px. Nudge by a fraction of a beat until it's postable on its own.
 2. **Render** the primary format: `node scripts/clayzo.mjs all` first if there are Clayzo shots (full quality, supersampled), then `node scripts/render.mjs` (60 fps, adaptive 180° motion blur; the poster is baked in as frame 0, so frame count, duration and audio sync are unchanged). Watch it via `review.py` on the final: `python3 scripts/review.py final`.
-3. **SFX:** re-check `metrics.sync` on the final. Nudge marks or gains in `timeline.sfx`, then run `sync.mjs` and `sfx.mjs`.
-4. **Mix:** `python3 scripts/mix.py`. It must reach -14 LUFS with true peak ≤ -1 dBTP and print no WARNING (loudness or sfx balance). Then `python3 scripts/soundcheck.py`: phone band, buried hits, crest timing, DC.
-5. **All formats:** `node scripts/render.mjs --all` (or `--mux --all` if only the audio changed). Run `python3 scripts/review.py final` again and look at every `phone_*.jpg` and `safe_9x16.jpg`. Run `python3 scripts/soundcheck.py --all` on the finals: the decoded MP4s must sit within 2 ms of the mix with true peak ≤ -1 dBTP.
+3. **Sound pass, by the sound engineer.** Spawn the `sound-engineer` subagent (AUDIO.md §8; without the agent, a general-purpose subagent with §8 as its brief) with the project path and "sound pass". It gets every sound (`sync.mjs`, `sfx-real.mjs --critique`, `sfxlib.mjs grow` for a thin kind, pinned takes), checks and analyses them with `node scripts/soundreview.mjs` (every take judged by ear, hits against the bed, sync, seams, mono, edges, earshot's critique and sound sheet), scores its six criteria and fixes until every score is 8 or more, writing `docs/sound_report.md`. Read its report and LOOK at `review/sound/sheet.png` yourself. Timing wishes in it are yours to act on (picture), then send it a fix round.
+4. **Mix gate:** `mix.py` reaches -14 LUFS with true peak ≤ -1 dBTP and prints no WARNING, and `review/sound/report.md` has no blocker.
+5. **All formats:** `node scripts/render.mjs --all` (or `--mux --all` if only the audio changed). Run `python3 scripts/review.py final` again and look at every `phone_*.jpg` and `safe_9x16.jpg`. Then `node scripts/soundreview.mjs` on the finals (it runs `soundcheck.py` on the decoded MP4s: within 2 ms of the mix, true peak ≤ -1 dBTP, and earshot's critique, AUDIO.md §7: launch-grade, no critical issue, realness ≥ 0.77). No blocker may remain.
 
 ## 15. Deliver
 Write `renders/share-copy.txt`: one caption of 1–3 sentences, postable as is to X, LinkedIn or Discord, in the film's voice, using the product's own words and claims. No "excited to share", no generic SaaS phrasing, no hashtags unless the brand uses them. Variants (per platform, longer launch notes) go in `renders/share-copy-variants.md` only if asked.
 
 Report:
-- `renders/<fmt>.mp4` paths, duration, loudness, and final scores (the table from `review_log.md`)
+- `renders/<fmt>.mp4` paths, duration, loudness, and final scores (the table from `review_log.md`, and the sound engineer's from `docs/sound_report.md`)
 - `renders/poster_<fmt>.jpg` (already frame 0 of each video; upload it as the custom thumbnail where a platform takes one: YouTube, Instagram, TikTok, LinkedIn) and the share copy, quoted in the message
 - every fictional stand-in used in place of real data
 - the contact sheet
@@ -182,7 +183,7 @@ Run the film like a studio ([reference/CREW.md](reference/CREW.md)):
 2. The editor writes `docs/edl.json` and runs `node scripts/edl.mjs check && node scripts/edl.mjs compile && node scripts/sync.mjs`. It sets beats, cuts, marks, SFX, music sections and the poster.
 3. One artist subagent per shot builds `film/shots/<id>.js` in parallel, using `C.shot(id, …)` and `S.at(mark)`, then checks and scores its own window.
 4. The editor assembles and re-times in the EDL only.
-5. Sound pass, critic rounds and the director's pass as usual.
+5. Sound pass (the sound engineer, AUDIO.md §8: it owns the EDL's `sfx` gains, nudges and takes), critic rounds and the director's pass as usual.
 
 The engine applies every cut from the EDL, so changing an edit never touches a shot. Use it by default when a film mixes lanes (brush, anatomy, clayzo, engine) or runs past ~4 shots; it replaces the long-form act split below.
 
