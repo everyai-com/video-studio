@@ -77,6 +77,26 @@ step('motion-reel: render 1 s, 3 workers', node, ['scripts/render.mjs', '--range
 const h3 = fs.readFileSync(path.join(reel, 'review/hashes_16x9.txt'), 'utf8');
 console.log(`${h1 === h3 ? '✓' : '✗'} motion-reel: parallel frames identical to serial`); if (h1 !== h3) failed++;
 
+// ---- anatomy lane: every worked figure checks, the front door opens a figure and its page, a Hero's proof film is deterministic
+const kitOK = [process.env.ANATOMY_KIT_DIR, path.join(os.homedir(), '.agents/skills/anatomy/kit'), path.join(os.homedir(), '.claude/skills/anatomy/kit')]
+  .some((d) => d && fs.existsSync(path.join(d, 'iso-kit.mjs')));
+if (!kitOK) console.log('- anatomy: kit not installed (npx skills add wheresryan22/anatomy -g), skipped');
+else {
+  const A = (args, name, expect) => step(name, node, ['scripts/anatomy.mjs', ...args], { cwd: reel, expect });
+  A(['check', '--templates'], 'anatomy: check every worked figure', (o) => !/✗/.test(o) && (o.match(/✓ part list stable/g) || []).length >= 9);
+  A(['from', 'espresso machine', '--name', 'brava'], 'anatomy: from "espresso machine"', () => fs.existsSync(path.join(reel, 'anatomy/brava/brief.md')));
+  A(['page', 'brava'], 'anatomy: interactive page', () => fs.statSync(path.join(reel, 'anatomy/brava/index.html')).size > 50000);
+  A(['shots', 'brava'], 'anatomy: shots sheet (8 poses)', () => fs.existsSync(path.join(reel, 'review/anatomy/brava.png')));
+  A(['build'], 'anatomy: build kit + figure');
+  fs.copyFileSync(path.join(MR, 'templates/films/anatomy-proof.js'), path.join(reel, 'film/film.js'));
+  const tl = JSON.parse(fs.readFileSync(path.join(reel, 'timeline.json'), 'utf8'));
+  Object.assign(tl, { duration: 8, formats: ['16x9'], marks: { hook: 0, done: 16 }, sfx: [], anatomy: 'brava', poster: null });
+  tl.music.sections = [{ at: 'hook', kind: 'full' }];
+  fs.writeFileSync(path.join(reel, 'timeline.json'), JSON.stringify(tl, null, 1));
+  step('anatomy: sync', node, ['scripts/sync.mjs'], { cwd: reel });
+  step('anatomy: proof film --verify (shaders, layers)', node, ['scripts/render.mjs', '--verify'], { cwd: reel, expect: (o) => /deterministic:/.test(o) });
+}
+
 console.log(failed ? `\n${failed} step(s) failed. Work dir kept: ${T}` : `\nall green${process.argv.includes('--keep') ? `  (${T})` : ''}`);
 if (!failed && !process.argv.includes('--keep')) fs.rmSync(T, { recursive: true, force: true });
 process.exit(failed ? 1 : 0);

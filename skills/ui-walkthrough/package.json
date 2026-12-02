@@ -1,0 +1,11 @@
+{
+  "name": "ui-walkthrough",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Narrated training and explainer films of a real web app: real UI, marker drawings, quizzes, Inworld voices, whisper-checked audio.",
+  "main": "engine/walkthrough.mjs",
+  "exports": { ".": "./engine/walkthrough.mjs" },
+  "scripts": { "doctor": "sh scripts/doctor.sh", "demo": "node examples/demo/film.mjs", "demo:fast": "FAST=1 node examples/demo/film.mjs" },
+  "dependencies": { "playwright": "1.64.0" }
+}

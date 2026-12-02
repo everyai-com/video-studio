@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tasks demo</title>
+<style>
+  :root{--bg:#f8fafc;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--brand:#2563eb}
+  *{box-sizing:border-box} body{margin:0;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+  nav{background:#fff;border-right:1px solid var(--line);padding:22px 14px} nav h1{font-size:18px;margin:0 0 18px 8px}
+  nav a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer} nav a.on{background:#eff6ff;color:var(--brand);font-weight:600}
+  main{padding:28px 36px} .top{display:flex;align-items:center;gap:12px;margin-bottom:20px} .top h2{margin:0;flex:1}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;display:flex;gap:14px;align-items:center}
+  .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:#fee2e2;color:#b91c1c} .tag.ok{background:#dcfce7;color:#15803d}
+  .stat{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:0 10px 18px 0} .stat b{font-size:28px;display:block}
+  input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:320px}
+</style></head>
+<body>
+<nav><h1>Tasks</h1><a class="on" data-v="today">Today</a><a data-v="done">Done</a><a data-v="settings">Settings</a></nav>
+<main id="view"></main>
+<script>
+  const T = [{ t: 'Call Asha about the quote', due: 'Overdue' }, { t: 'Send the invoice to Ravi', due: 'Today' }, { t: 'Book the truck for Monday', due: 'Today' }];
+  const done = [];
+  function show(v) {
+    document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+    const m = document.getElementById('view');
+    if (v === 'today') m.innerHTML = `<div class="top"><h2>Today</h2><button id="add">New task</button></div>
+      <div class="stat"><b>${T.length}</b>open</div><div class="stat"><b>${T.filter(x => x.due === 'Overdue').length}</b>overdue</div>
+      ${T.map((x, k) => `<div class="card"><input type="checkbox" data-k="${k}"> <span style="flex:1">${x.t}</span><span class="tag ${x.due === 'Overdue' ? '' : 'ok'}">${x.due}</span></div>`).join('')}`;
+    if (v === 'done') m.innerHTML = `<div class="top"><h2>Done</h2></div>` + (done.map(x => `<div class="card">✓ ${x.t}</div>`).join('') || '<p>Nothing yet.</p>');
+    if (v === 'settings') m.innerHTML = `<div class="top"><h2>Settings</h2></div><p>Daily reminder email</p><input id="mail" placeholder="you@example.com">`;
+    m.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = () => { done.push(T.splice(+c.dataset.k, 1)[0]); show('today'); });
+    const add = document.getElementById('add'); if (add) add.onclick = () => { T.push({ t: 'New task', due: 'Today' }); show('today'); };
+  }
+  document.querySelectorAll('nav a').forEach(a => a.onclick = () => show(a.dataset.v));
+  window.showView = show; show('today');
+</script>
+</body></html>

@@ -1,10 +1,22 @@
 {
   "name": "video-studio",
-  "version": "1.0.0",
-  "description": "A whole video studio for Claude Code: one director skill that runs scripts, code-rendered motion graphics (motion-reel), AI-generated footage, product screen demos, UGC ads, captions, reframing, sound and platform delivery.",
-  "author": { "name": "MagicTeams" },
+  "version": "1.1.0",
+  "description": "A whole video studio for Claude Code: a manager skill that asks first, plans, then runs scripts, motion graphics, editing of existing footage, training films of real apps, AI footage, screen demos, UGC ads, captions, sound and platform delivery.",
+  "author": {
+    "name": "MagicTeams"
+  },
   "homepage": "https://github.com/everyai-com/video-studio",
   "repository": "https://github.com/everyai-com/video-studio",
   "license": "MIT",
-  "keywords": ["video", "motion-graphics", "launch-video", "explainer", "ugc", "captions", "screen-recording", "ai-video", "remotion-alternative"]
+  "keywords": [
+    "video",
+    "motion-graphics",
+    "launch-video",
+    "explainer",
+    "ugc",
+    "captions",
+    "screen-recording",
+    "ai-video",
+    "remotion-alternative"
+  ]
 }

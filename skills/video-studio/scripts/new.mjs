@@ -15,8 +15,8 @@ const RECIPES = {
   'ugc-ad':        { depts: ['ugc', 'finish'], fmt: ['9x16'], len: 25, gates: ['direction', 'spend', 'director'] },
   'cinematic':     { depts: ['script', 'gen', 'reel', 'finish'], fmt: ['16x9'], len: 60, gates: ['direction', 'script', 'spend', 'director'] },
   'hybrid-launch': { depts: ['script', 'gen', 'reel', 'finish'], fmt: ['16x9', '9x16'], len: 30, gates: ['direction', 'script', 'spend', 'storyboard', 'director'] },
-  'talking-head':  { depts: ['finish'], fmt: ['9x16'], len: 60, gates: ['script', 'director'] },
-  'clips':         { depts: ['finish'], fmt: ['9x16'], len: 45, gates: ['script', 'director'] },
+  'talking-head':  { depts: ['edit', 'finish'], fmt: ['9x16'], len: 60, gates: ['script', 'director'] },
+  'clips':         { depts: ['edit', 'finish'], fmt: ['9x16'], len: 45, gates: ['script', 'director'] },
   'data-video':    { depts: ['script', 'reel', 'finish'], fmt: ['16x9', '1x1'], len: 30, gates: ['direction', 'script', 'storyboard', 'director'] },
   'batch':         { depts: ['reel', 'finish'], fmt: ['16x9'], len: 15, gates: ['direction', 'storyboard', 'director'] },
   'hand-drawn':    { depts: ['script', 'reel', 'finish'], fmt: ['16x9', '9x16'], len: 45, gates: ['direction', 'script', 'storyboard', 'director'] },
@@ -24,9 +24,10 @@ const RECIPES = {
   'logo-sting':    { depts: ['reel', 'finish'], fmt: ['16x9', '9x16', '1x1'], len: 4, gates: ['direction', 'director'] },
   'app-preview':   { depts: ['screen', 'finish'], fmt: ['9x16'], len: 25, gates: ['script', 'director'] },
   'montage':       { depts: ['reel', 'finish'], fmt: ['16x9', '9x16'], len: 60, gates: ['direction', 'director'] },
+  'training':      { depts: ['script', 'walk'], fmt: ['16x9'], len: 300, gates: ['script', 'director'] },
   'ad-variants':   { depts: ['finish'], fmt: ['9x16'], len: 20, gates: ['script', 'director'] },
 };
-const FOLDERS = { script: 'script', screen: 'screen', gen: 'footage', ugc: 'ugc', finish: 'finish' };
+const FOLDERS = { script: 'script', screen: 'screen', gen: 'footage', ugc: 'ugc', finish: 'finish', edit: 'edit', walk: 'walkthrough' };
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(`--${k}`); return i < 0 ? undefined : argv[i + 1]; };
@@ -55,7 +56,7 @@ const studio = {
   platforms: opt('platforms') ? opt('platforms').split(',') : [],
   brief: { product: '', url: '', promise: '', audience: '', cta: '', length: R.len, voice: 'none', budget_usd: 0, must_avoid: [] },
   direction: {},
-  gates: Object.fromEntries([...R.gates, 'publish'].map((g) => [g, 'pending'])),
+  gates: Object.fromEntries(['plan', ...R.gates, 'publish'].map((g) => [g, 'pending'])),
   shots: [],
   audio: {},
   spend: [],

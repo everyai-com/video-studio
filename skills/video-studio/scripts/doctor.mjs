@@ -36,13 +36,14 @@ add('tools', 'treg', has('treg'), ver('treg'), 'curl -fsSL https://treg.to/insta
 
 // ---- bundled departments
 const deps = [['motion-reel', ['playwright', '@clayzo/animation']], ['screen-demo', ['playwright']], ['video-finish', ['playwright']]];
-for (const name of ['video-studio', 'video-script', 'motion-reel', 'ai-footage', 'screen-demo', 'video-finish']) {
+for (const name of ['video-studio', 'video-script', 'motion-reel', 'anatomy-reel', 'video-edit', 'ui-walkthrough', 'ai-footage', 'screen-demo', 'video-finish']) {
   add('departments', name, fs.existsSync(path.join(SKILLS, name, 'SKILL.md')), path.join(SKILLS, name), 'Re-install the video-studio repo (install.sh)');
 }
 const mr = path.join(SKILLS, 'motion-reel');
 const pwOK = [mr, path.join(SKILLS, 'screen-demo'), path.join(SKILLS, 'video-finish')].some((d) => resolves(d, 'playwright'));
 add('departments', 'playwright + chromium', pwOK, 'shared by motion-reel, screen-demo, video-finish', `cd ${mr} && npm install && npx playwright install chromium`);
 add('departments', 'clayzo runtime', resolves(mr, '@clayzo/animation'), 'motion-reel Clayzo lane', `cd ${mr} && npm install`);
+add('departments', 'ui-walkthrough deps', resolves(path.join(SKILLS, 'ui-walkthrough'), 'playwright'), 'ui-walkthrough engine', `cd ${path.join(SKILLS, 'ui-walkthrough')} && npm install`);
 
 // ---- external skills (installed from their own repositories)
 const ext = [
@@ -50,6 +51,21 @@ const ext = [
   ['clayzo-animation-authoring', 'Clayzo authoring detail', 'npx skills add clayzo/agent-skills --skill clayzo-animation-authoring -g -y && npx skills add clayzo/agent-skills --skill clayzo-animation-shipping -g -y'],
   ['make-ugc', 'UGC ads', 'npx skills add superdesigndev/treg --skill make-ugc -g -y && npx skills add superdesigndev/treg --skill treg -g -y'],
   ['remotion-best-practices', 'data-driven templates (optional)', 'npx skills add remotion-dev/skills --skill remotion-best-practices -g -y'],
+  ['hyperframes', 'HTML-to-video compositions', 'npx skills add heygen-com/hyperframes --skill hyperframes -g -y'],
+  ['hyperframes-cli', 'HyperFrames CLI: preview and render', 'npx skills add heygen-com/hyperframes --skill hyperframes-cli -g -y'],
+  ['hyperframes-registry', 'HyperFrames blocks and components', 'npx skills add heygen-com/hyperframes --skill hyperframes-registry -g -y'],
+  ['media-use', 'fetching and preparing media', 'npx skills add heygen-com/hyperframes --skill media-use -g -y'],
+  ['reverse-any-video', 'rebuilding a video from a reference', 'npx skills add heygen-com/hyperframes --skill reverse-any-video -g -y'],
+  ['style-sampling', 'sampling a style from references', 'npx skills add heygen-com/hyperframes --skill style-sampling -g -y'],
+  ['remotion-to-hyperframes', 'port a Remotion project to HyperFrames', 'npx skills add heygen-com/hyperframes --skill remotion-to-hyperframes -g -y'],
+  ['slideshow', 'HyperFrames slideshows', 'npx skills add heygen-com/hyperframes --skill slideshow -g -y'],
+  ['figma', 'HyperFrames from Figma frames', 'npx skills add heygen-com/hyperframes --skill figma -g -y'],
+  ['earshot', 'sound engineer: generated SFX', 'npx skills add Leonxlnx/earshot --skill earshot -g -y'],
+  ['real-sound', 'sound engineer: judge takes by ear', 'npx skills add Leonxlnx/earshot --skill real-sound -g -y'],
+  ['real-sfx', 'sound engineer: real recorded SFX on cues', 'npx skills add Clipwing/skills --skill real-sfx -g -y'],
+  ['emil-design-eng', 'motion craft bar for the critic', 'npx skills add emilkowalski/skills --skill emil-design-eng -g -y'],
+  ['animation-vocabulary', 'names for motion effects', 'npx skills add emilkowalski/skills --skill animation-vocabulary -g -y'],
+  ['review-animations', 'motion review checklist', 'npx skills add emilkowalski/skills --skill review-animations -g -y'],
   ['cardboard', 'editing in the Cardboard app (optional)', 'Cardboard › File › Install Agent Tools…'],
 ];
 for (const [name, why, fix] of ext) { const p = findSkill(name); add('external', name, p, p ? `${why} · ${path.dirname(p)}` : why, fix); }
@@ -58,6 +74,8 @@ for (const [name, why, fix] of ext) { const p = findSkill(name); add('external',
 if (FIX) {
   const run = (cwd, cmd, args) => { console.log(`$ (cd ${cwd} && ${cmd} ${args.join(' ')})`); return spawnSync(cmd, args, { cwd, stdio: 'inherit' }).status === 0; };
   if (!pwOK || !resolves(mr, '@clayzo/animation')) { run(mr, 'npm', ['install', '--no-audit', '--no-fund']); run(mr, 'npx', ['--yes', 'playwright', 'install', 'chromium']); }
+  const uw = path.join(SKILLS, 'ui-walkthrough');
+  if (fs.existsSync(uw) && !resolves(uw, 'playwright')) { run(uw, 'npm', ['install', '--no-audit', '--no-fund']); run(uw, 'npx', ['--yes', 'playwright', 'install', 'chromium']); }
   if (py.status !== 0) run(SKILLS, 'python3', ['-m', 'pip', 'install', '--user', '-q', '-r', path.join(mr, 'requirements.txt')]);
   console.log('\nRe-run without --fix to see what is still missing. External skills and paid services are never installed silently: run their fix lines yourself.');
   process.exit(0);
