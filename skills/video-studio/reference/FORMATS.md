@@ -14,8 +14,9 @@ Departments: **script** = video-script · **reel** = motion-reel (lanes: engine,
 | `ugc-ad` | Creator-style ad, TikTok/Reels hook test | ugc → finish (variants) | 15–30 s · 9:16 |
 | `cinematic` | Brand film, trailer, story, mood piece with real-looking people/places | script → gen → reel (titles, end card) → finish | 30–90 s · 16:9 (+ 9:16 safe framing) |
 | `hybrid-launch` | Launch film with generated footage under real UI and type | script → gen + reel (overlay lane) → finish | 20–45 s · 16:9 + 9:16 |
-| `talking-head` | Edit the user's own recording: tighten, captions, punch-ins, b-roll | finish (transcribe → cut → captions) + reel/gen b-roll | any · 9:16 / 16:9 |
-| `clips` | Shorts/Reels/TikToks cut from a long video or podcast | finish (transcribe → pick → reframe → captions) | 20–60 s each · 9:16 |
+| `talking-head` | Edit the user's own recording: tighten, captions, punch-ins, b-roll | edit (transcribe → cut) → finish (captions) + reel/gen b-roll | any · 9:16 / 16:9 |
+| `clips` | Shorts/Reels/TikToks cut from a long video or podcast | edit (transcribe → pick) → finish (reframe → captions) | 20–60 s each · 9:16 |
+| `training` | Staff training, onboarding or how-to film of a real web app, one per role | script → ui-walkthrough (records, voices, assembles) | 4–8 min per role · 16:9 |
 | `data-video` | Stats, charts, report highlights, "year in numbers" | script → reel (or Remotion for data-driven batches) → finish | 15–45 s |
 | `batch` | Many personalized or templated variants (per customer, per city, per SKU) | reel preset (or Remotion) → finish loop | per variant |
 | `hand-drawn` | Whiteboard, sketch, watercolour explainer | script → reel (brush lane) → VO → finish | 20–60 s |
@@ -60,11 +61,11 @@ Generated footage is the world; real UI and type stay real. Two ways to layer:
 2. **Film over the footage:** render the motion layer with a transparent background (motion-reel Clayzo `mov` overlays, or `video-finish/captions.mjs`-style alpha renders) and composite in `video-finish` (`overlays` in `cut.json`). Fastest; best for titles, callouts and UI cards over B-roll.
 
 ## talking-head
-`transcribe.mjs` → read the transcript → write the cut (`cut.json` clips with in/out on sentence boundaries; drop retakes, ums and dead air) → punch-ins with `reframe` keys on emphasis lines (a 1.0 → 1.12 crop on a spring) → captions (`pop` for social, `line` for YouTube) → b-roll from reel or gen on lines that describe something. If the user edits in Cardboard, hand the plan to the `cardboard` skill instead.
+Run `video-edit` for the cut. `transcribe.mjs` → read the transcript → write the cut (`cut.json` clips with in/out on sentence boundaries; drop retakes, ums and dead air) → punch-ins with `reframe` keys on emphasis lines (a 1.0 → 1.12 crop on a spring) → captions (`pop` for social, `line` for YouTube) → b-roll from reel or gen on lines that describe something. If the user edits in Cardboard, hand the plan to the `cardboard` skill instead.
 Trap: captions that cover the face. Keep them in the lower-middle safe zone and off the mouth.
 
 ## clips
-Transcribe the long video, score moments (a claim, a number, a story with a turn, a strong opinion), pick 3–8 that stand alone in 20–60 s, and for each: cut on sentence boundaries, reframe 16:9 → 9:16 following the speaker (reframe keys), hook card or caption in the first 2 s, captions throughout. One `cut.json` per clip.
+Run `video-edit`. Transcribe the long video, score moments (a claim, a number, a story with a turn, a strong opinion), pick 3–8 that stand alone in 20–60 s, and for each: cut on sentence boundaries, reframe 16:9 → 9:16 following the speaker (reframe keys), hook card or caption in the first 2 s, captions throughout. One `cut.json` per clip.
 Trap: clips that need the context before them. The first sentence has to work cold.
 
 ## data-video
@@ -84,3 +85,6 @@ Measure the music's beat grid (`motion-reel/scripts/beats.py track.wav`), then w
 
 ## ad-variants
 Same body, different first 3 seconds and/or CTA. `cut.json` per variant; name them `v1-hook-<word>.mp4`. Keep every variant's claims identical and true.
+
+## training
+Run `ui-walkthrough`. It maps the app from its code, asks once about audience, language and length, shows the scene list before a full render, records the real app with hand-drawn marks and quizzes, and checks every voice take. Use a local copy with demo data so no customer data appears.

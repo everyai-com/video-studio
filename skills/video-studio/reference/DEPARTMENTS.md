@@ -29,6 +29,12 @@ Every department owns one folder of the production and writes nowhere else. It r
 **Hands back:** `screen/take/` (frames + `events.json`), `screen/demo_<fmt>.mp4`.
 **Privacy:** demo accounts and seed data only. Never record a real inbox, real customer data or secrets; the steps file types fictional values.
 
+## video-edit → `edit/`
+Takes the user's footage and the brief. Hands back `edit/edl.json` (the cut as an edit decision list) and a clean edit in `edit/`, plus `edit/sheet.jpg` and transcripts when made. Final captions, reframing and delivery stay with video-finish. Optional tools: `sh skills/video-edit/scripts/install-tools.sh`.
+
+## ui-walkthrough → `walkthrough/`
+Takes the app (local copy with demo data by default), the roles and the script. Writes `walkthrough/films/<film>.mjs` and renders `out/<film>/` with the MP4, SRT, chapters, per-chapter clips and a transcript check. Check its toolchain with `sh skills/ui-walkthrough/scripts/doctor.sh`.
+
 ## make-ugc (external) → `ugc/`
 **Takes:** product one-liner, vertical, reference accounts, a phone recording of the product.
 **Hands back:** `ugc/hooks.md`, the character image + JSON prompt, one captioned clip per hook, optional voiced demo clip, `ugc/bill.md`.
@@ -49,6 +55,7 @@ Music, beat grid, SFX and mix follow motion-reel's `reference/AUDIO.md`. Inside 
 | `clayzo-animation-authoring`, `clayzo-animation-shipping` | Clayzo lane authoring/shipping detail | `npx skills add clayzo/agent-skills -g` |
 | `make-ugc` (reads `ugc-talking-head-video` and `portrait-clone` from their URLs) + `treg` | UGC ads | `npx skills add superdesigndev/treg --skill make-ugc -g` (and `--skill treg`) |
 | `remotion-best-practices` | data-driven templates a client edits or re-renders at scale | `npx skills add remotion-dev/skills -g` |
+| `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` | HTML-to-video, rebuilding a reference video, fetching media, sampling a style | `npx skills add heygen-com/hyperframes --skill <name> -g` |
 | `cardboard` | the user edits in the Cardboard app | Cardboard › File › Install Agent Tools… |
 | Fish Audio MCP | voiceover in a cloned or library voice | connect in Claude Code |
 | treg MCP/CLI | video, image, music and voice generation; trend research | `curl -fsSL https://treg.to/install.sh \| sh && treg login` |

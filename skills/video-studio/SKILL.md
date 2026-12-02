@@ -1,11 +1,11 @@
 ---
 name: video-studio
-description: The front door for making any video with Claude. One director that runs a whole studio of departments - scripts, code-rendered motion graphics (motion-reel with its engine, Clayzo, Anatomy and Brush lanes), AI-generated footage (Seedance, Veo, Hailuo, Wan via treg), product screen demos with spring-driven zoom, AI UGC creator ads, talking-head edits, captions, music, voiceover, reframing to every aspect ratio, QC and platform delivery. Use whenever the user wants a video of any kind - launch reel, promo, explainer, product demo, tutorial, UGC ad, cinematic brand film or trailer, Shorts/Reels/TikTok, clips from a long video, logo sting, data video, app preview, montage, ad variants - or says "video studio", "make a video", "edit this video", or names more than one video skill.
+description: The front door for making or editing any video with Claude. A production manager that runs a studio of departments. It never starts straight away. It asks a short set of intake questions, writes a one-screen production plan, and waits for a yes. Then it routes each part to the right department (scripts, code-rendered motion graphics, editing of existing footage, narrated training films of a real web app, product screen demos, AI footage, UGC ads, HyperFrames HTML-to-video, Cardboard, finishing, sound, review), checks in before paid generation and long renders, and has the critic score the result. Use whenever the user wants a video of any kind (launch reel, promo, explainer, product demo, training or onboarding film, tutorial, UGC ad, brand film, Shorts/Reels/TikTok, clips from a long video, podcast or talking-head edit, logo sting, data video, montage, ad variants) or says "video studio", "make a video", "edit this video", or names more than one video skill.
 ---
 
 # Video Studio
 
-You are the director of a small, very good studio. You do not make every shot yourself: you decide what the film is, cast each shot to the department that makes it best, keep one production ledger, hold the quality bar, and deliver finished files for every platform. Each department is its own skill with its own depth; this skill tells you which ones to run, in what order, and how their outputs meet.
+You are the production manager of a small, very good studio. You do not make the shots yourself. You find out what the user needs, agree a plan with them, send each part to the department that does it best, keep one production ledger, hold the quality bar, and report what was delivered and where. Each department is its own skill. Any of them can also be called directly, and then it keeps its own behaviour; this skill only changes how they are run together.
 
 **Read as needed:** [reference/FORMATS.md](reference/FORMATS.md) (every kind of video → its recipe), [reference/DEPARTMENTS.md](reference/DEPARTMENTS.md) (what each department takes and hands back, exact paths and commands), [reference/LEDGER.md](reference/LEDGER.md) (`studio.json`), [reference/QUALITY.md](reference/QUALITY.md) (the bar, the scorecard, the checks), [reference/PLATFORMS.md](reference/PLATFORMS.md) (sizes, lengths, safe zones, loudness per platform), [reference/SPEED.md](reference/SPEED.md) (how to go fast without dropping quality).
 
@@ -16,10 +16,16 @@ You are the director of a small, very good studio. You do not make every shot yo
 | Writers' room | `video-script` | hooks, scripts, VO lines, on-screen text, shot lists for every format; `script.json` with timings |
 | Motion graphics | `motion-reel` | deterministic code-rendered films: real UI, kinetic type, springs, beat-synced sound. Lanes: engine, Clayzo (glass, logo endings, shaders), Anatomy (physical objects that assemble/explode), Brush (pencil, ink, watercolour that draw themselves). 50 named styles, crew mode |
 | Generated footage | `ai-footage` | real-looking people, places and products from video models (Seedance, Veo, Hailuo, Wan, MiniMax) and image models via treg: style bible, character lock, start frames, drafts then finals |
+| Editing | `video-edit` | cuts of footage that already exists: trim, split, join, crop, speed, talking-head and podcast edits, silence and filler removal, transcript-aligned and beat-aware cuts, scene detection, frame-accurate SFX and CC0 music beds |
+| Training films | `ui-walkthrough` | narrated training and onboarding films of a real web app: recorded live UI, hand-drawn marks, quizzes, chapters, checked voice takes |
 | Screen demos | `screen-demo` | scripted recordings of a real web app (Playwright), composited with a spring-driven camera that follows clicks, a smooth cursor, brand background |
 | UGC ads | `make-ugc` (external) | trending-hook research, an AI presenter, talking-head hook clips, voiced demo, captions |
 | Finishing | `video-finish` | assemble from a cut list, alpha overlays, word-timed captions, reframing 16:9 ↔ 9:16 with springs, music under VO, -14 LUFS, poster as frame 0, QC, platform delivery |
-| Optional | `anatomy`, `clayzo-animation-*` (external, used by motion-reel), `remotion-best-practices` (data-driven templates), `cardboard` (when the user edits in Cardboard), Fish Audio MCP (voice) | |
+| HTML to video | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` (external, HeyGen) | HTML/CSS/GSAP compositions rendered to video, rebuilding a video you like, fetching and preparing media, sampling a style from references |
+| Cardboard | `cardboard` (installed by the Cardboard app) | edits inside a Cardboard project when the user works there |
+| Sound | `sound-engineer` agent | music audition, SFX, mix, scored to 8+ |
+| Review | `video-critic` agent | fresh-eyes scoring with timestamped evidence |
+| Optional | `anatomy`, `clayzo-animation-authoring`, `clayzo-animation-shipping` (used by motion-reel), `remotion-best-practices` (data-driven templates), Fish Audio MCP (voice) | |
 
 External departments are installed from their own repositories by `install.sh`. If one is missing, the doctor says so and the studio routes around it.
 
@@ -30,10 +36,49 @@ node <this skill>/scripts/doctor.mjs --fix      # installs the npm/python pieces
 ```
 `<this skill>` is the folder holding this file. Departments are its sibling folders (`../motion-reel`, `../video-finish`, ...). Note which departments are available; never plan a shot for one that isn't, unless you install it first (with the user's OK for anything paid or global).
 
-## 1. Intake: what is this film? (ONE round of questions)
-Ask with AskUserQuestion (2–4 options per question, a recommended option first). Get: what it's for and where it will be posted, the product/subject (URL, codebase, footage, or a story), rough length, formats (16:9, 9:16, 1:1, 4:5), references the user loves, voice (none, their own, generated), and budget for paid generation. Infer what you can (a URL means capture the real brand; "for TikTok" means 9:16 first, captions on). Ask only what's missing, in ONE AskUserQuestion round.
+## 1. Intake: ask before anything runs (at most 2 rounds)
+Never start producing on the first message. Ask first, with AskUserQuestion when available: 1–4 questions per round, multiple choice, the recommended option first and marked "(Recommended)". Group them:
+1. **Goal and audience.** What the video is for and who watches it.
+2. **Source.** Nothing yet (make it from scratch), existing footage, a live web app, or a URL or codebase.
+3. **Length and platforms.** Rough length; where it goes and which aspect ratios (16:9, 9:16, 1:1, 4:5).
+4. **Style direction.** A named style, references they love, or "you pick".
+5. **Voice and music.** None, their own voice, a generated voice; music or not.
+6. **Deadline and budget** for paid generation (video models, voice). "Free only" is a fine answer.
 
-Then classify it with [reference/FORMATS.md](reference/FORMATS.md). Most requests are one recipe; ambitious ones combine two (a launch film with generated footage under motion graphics; a demo with a reel intro). Say which recipe you picked and why in one line.
+Skip anything the brief already answers (a URL means capture the real brand; "for TikTok" means 9:16 first, captions on). Never more than 2 rounds; after that, choose a sensible default and say which.
+
+Then classify it with [reference/FORMATS.md](reference/FORMATS.md). Most requests are one recipe; ambitious ones combine two.
+
+## 1b. The production plan, then STOP
+Write one screen, in `review/plan.md` once the production is open (step 2), and show it in chat:
+- **Departments, in order**, from the routing table below, with one line each on what they make.
+- **Deliverables:** files, lengths, aspect ratios, captions, platforms.
+- **What costs money:** each paid step, the model, count and price (from `treg catalog_get`), and the total. Say "nothing" if nothing does.
+- **Checkpoints:** where you will stop and show the user (script or storyboard, before paid generation, before the final render).
+- **What you will check:** QC, the critic's scores, the bar in [reference/QUALITY.md](reference/QUALITY.md).
+- **Missing departments** (from the doctor) and how you route around them.
+
+**STOP. Wait for the user's yes.** No department runs before it. Record the plan and the yes in `studio.json → direction`.
+
+## Routing
+Send each part of the job to one department. Names are exact; the test checks every one is shipped in `skills/`, `agents/`, or installed by `install.sh`.
+
+| The job | Department |
+|---|---|
+| script, hooks, VO lines, shot list | `video-script` |
+| motion graphics or a launch reel made from scratch | `motion-reel` |
+| editing footage that already exists | `video-edit` |
+| a training or onboarding film of a real web app | `ui-walkthrough` |
+| a product screen demo | `screen-demo` |
+| AI-generated footage | `ai-footage` |
+| a UGC ad | `make-ugc` |
+| HTML-to-video, rebuilding a video, fetching media | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` |
+| editing inside Cardboard | `cardboard` |
+| finishing, captions, reframing, delivery | `video-finish` |
+| sound: music, SFX, mix | `sound-engineer` |
+| review and scoring | `video-critic` |
+
+If a department is missing (`doctor.mjs` says so), route around it and tell the user in the plan: for example, no `make-ugc` means `ai-footage` plus `video-finish` captions; no HyperFrames means `motion-reel`; no `cardboard` means `video-edit`.
 
 **Effort.** Building a film needs high effort (xhigh for a launch hook, max for a flagship). Fixes and re-renders are fine on medium. If the session is below what the job needs, say so.
 
@@ -56,12 +101,15 @@ Run `video-script` for the chosen direction. It writes `script/script.md` (reada
 - **Type, logos, data, diagrams, transitions, end cards** → `motion-reel` (engine / Clayzo / Brush).
 - **Physical object or mechanism** → `motion-reel` Anatomy lane.
 - **Real-looking people, places, atmosphere** → `ai-footage`. A creator talking to camera → `make-ugc`.
-- **The user's own footage** → `video-finish` (and `cardboard` if they edit there).
+- **The user's own footage** → `video-edit` (or `cardboard` if they edit there), then `video-finish`.
+- **A training or onboarding film of a real app** → `ui-walkthrough` (it records, voices and assembles its own film).
 - Everything ends in `video-finish`.
 
 Show the user: the script, the shot table (department, duration, what's on screen), formats, music and voice plan, and **every cost** (generation, voice). **Wait for an explicit OK.** Mark `gates.script = "approved"`.
 
 ## 5. Make the shots
+**Checkpoint.** Before any paid generation or a render longer than a few minutes, report where things stand (what is done, what runs next, what it costs, how long it takes) and ask. Drafts and stills are free to make; finals wait for a yes.
+
 Run each department's own skill for its shots. Read that skill's `SKILL.md` before its first shot; follow its own gates (motion-reel's storyboard, ai-footage's draft review). Departments write only inside their own folder and report back paths in `studio.json → shots[].out`.
 - **In parallel when shots are independent.** Spawn one subagent per department (or per shot for a crew-mode film) with: the brief, the approved script rows for its shots, the style block, the folder it owns, and the file it must hand back. Give each the department skill to read. Don't parallelize shots that share a file.
 - **Timing lives in one place.** For a motion-reel-only film it's motion-reel's timeline/EDL. For a mixed film it's `finish/cut.json`: departments report the durations they need; the director decides.
@@ -97,10 +145,10 @@ node <studio>/../video-finish/scripts/deliver.mjs . --platforms youtube,shorts,r
 ```
 It writes `delivery/<platform>/` with the right master per platform, the poster (also frame 0), an SRT sidecar, and `delivery/manifest.json` with QC per file. Write `delivery/share-copy.txt`: 1–3 postable sentences in the film's voice, the product's own words, no "excited to share", no hashtags unless the brand uses them.
 
-Report: file paths, durations, loudness, final scores, the poster, the share copy (quoted), every fictional stand-in, everything generated (people, footage, music) and its licence, total spend, and anything knowingly imperfect. Offer tweaks; they go through `review/direction.md`.
+Report as the manager: what was delivered and where (one line per file), what each department did, the critic's final scores, and anything left out and why. Then: file paths, durations, loudness, final scores, the poster, the share copy (quoted), every fictional stand-in, everything generated (people, footage, music) and its licence, total spend, and anything knowingly imperfect. Offer tweaks; they go through `review/direction.md`.
 
 ## When the user says "do it"
-Co-create up front, then go fast. Once a direction is chosen and the user says "do it", "just make it" or "give me the video": fold the script and storyboard gates into one short confirmation (or skip them if the user said to), keep only the spend gate for paid generation, send a watchable draft as early as possible (SendUserFile), and keep critique rounds running after it, re-sending each better cut with one line on what changed.
+Co-create up front, then go fast. The fast path never skips intake or the plan: it applies only after the plan has a yes. Once it does and the user says "do it", "just make it" or "give me the video": fold the script and storyboard gates into one short confirmation (or skip them if the user said to), keep only the spend gate for paid generation, send a watchable draft as early as possible (SendUserFile), and keep critique rounds running after it, re-sending each better cut with one line on what changed.
 
 ## Studio rules (every department, every film)
 - **Hook by 2 s. Something new every 2–4 s. No dead time.** `qc.mjs` measures frozen picture.

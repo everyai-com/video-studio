@@ -5,7 +5,7 @@
 #   sh install.sh                     for your user: ~/.claude/skills + ~/.claude/agents (works in every project)
 #   sh install.sh --project <dir>     into one project: <dir>/.claude/skills + <dir>/.claude/agents
 #   sh install.sh --link              symlink instead of copy (for contributors working on this repo)
-#   sh install.sh --no-external       skip third-party skills (anatomy, clayzo, make-ugc + treg, remotion)
+#   sh install.sh --no-external       skip third-party skills (anatomy, clayzo, make-ugc + treg, remotion, hyperframes family)
 #
 # Safe to re-run: anything it replaces is moved to <name>.bak-<time> first.
 set -e
@@ -47,6 +47,8 @@ MR="$BASE/skills/motion-reel"
 (cd "$MR" && npm install --silent --no-audit --no-fund >/dev/null && npx --yes playwright install chromium >/dev/null) \
   && ok "playwright + chromium + clayzo ready (shared by motion-reel, screen-demo, video-finish)" \
   || { echo "npm install failed in $MR"; exit 1; }
+(cd "$BASE/skills/ui-walkthrough" && npm install --silent --no-audit --no-fund >/dev/null) \
+  && ok "ui-walkthrough engine ready" || warn "npm install failed in $BASE/skills/ui-walkthrough"
 
 say "4/5  Python audio libraries"
 if python3 -c "import numpy, scipy, soundfile, librosa, PIL" 2>/dev/null; then ok "already installed"
@@ -62,7 +64,14 @@ if [ "$EXTERNAL" = 1 ]; then
   ext superdesigndev/treg make-ugc
   ext superdesigndev/treg treg
   ext remotion-dev/skills remotion-best-practices
-  echo "  Optional: Cardboard (File › Install Agent Tools…), the treg CLI (curl -fsSL https://treg.to/install.sh | sh), the Fish Audio MCP."
+  ext heygen-com/hyperframes hyperframes
+  ext heygen-com/hyperframes hyperframes-cli
+  ext heygen-com/hyperframes hyperframes-registry
+  ext heygen-com/hyperframes media-use
+  ext heygen-com/hyperframes reverse-any-video
+  ext heygen-com/hyperframes style-sampling
+  # app-installed: cardboard (the Cardboard app installs its own skill)
+  echo "  Optional: video-edit tools (sh $BASE/skills/video-edit/scripts/install-tools.sh), Cardboard (File › Install Agent Tools…), the treg CLI (curl -fsSL https://treg.to/install.sh | sh), the Fish Audio MCP."
 else
   warn "skipped (--no-external); the studio routes around missing departments"
 fi

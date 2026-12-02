@@ -1,16 +1,19 @@
 {
   "name": "video-studio",
-  "owner": { "name": "MagicTeams" },
+  "owner": {
+    "name": "MagicTeams"
+  },
   "metadata": {
     "description": "Video Studio: one skill that commands a whole studio of video skills.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "video-studio",
       "source": "./",
-      "description": "The video-studio director plus its departments: video-script, motion-reel (engine, Clayzo, Anatomy and Brush lanes, 50 styles, crew mode, parallel deterministic rendering), ai-footage, screen-demo, video-finish, and the video-critic agent.",
-      "version": "1.0.0"
+      "description": "The video-studio manager plus its departments: video-script, motion-reel, video-edit (editing existing footage), ui-walkthrough (narrated training films of a real web app), ai-footage, screen-demo, video-finish, and the sound-engineer and video-critic agents. Installs the HyperFrames family, make-ugc and others from their own repositories.",
+      "version": "1.1.0"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }
