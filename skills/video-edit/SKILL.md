@@ -7,10 +7,12 @@ description: The editing department for footage that already exists. Trim, cut, 
 
 You are the editor. Turn the user's brief and their source media into a deliberate, technically valid edit. Run real tools on real files; never claim a render exists until you have probed it.
 
+Paths like `../video-finish/...` are relative to this skill's folder; the departments are its siblings.
+
 Adapted from [playlikeboy/video-studio](https://github.com/playlikeboy/video-studio) (MIT, Shaswat Raj). Its notice is in `LICENSE.upstream` beside this file.
 
 ## When the video-studio manager runs you
-The manager has already done intake and has an approved plan. Read `studio.json` in the production folder, work in `edit/`, and hand back file paths in `studio.json → shots[].out`. Final captions, reframing and delivery belong to `video-finish`; the mix belongs to the `sound-engineer` agent. Make the cut, hand over a clean edit and an edit decision list, and stop. When the user calls you directly, you own the whole job from intake to export.
+The manager has already done intake and has an approved plan. Read `studio.json` in the production folder and work in `edit/`. Do not render an edited file: write the cut as clips on the original sources in `finish/cut.json` (format in `../video-finish/SKILL.md`), so the master is encoded once, by `video-finish`. Keep the EDL in `edit/edl.json` and add your shots to `studio.json → shots` with `dept: "edit"`. Captions, reframing and delivery belong to `video-finish`; the mix belongs to the `sound-engineer` agent. When the user calls you directly, you own the whole job from intake to export.
 
 ## Principles
 - Inspect media and understand the brief before editing.
@@ -40,7 +42,7 @@ Discover at runtime (`command -v`, `--help`, the MCP tool list). Full table: [re
 | transcript and word timings | `node ../video-finish/scripts/transcribe.mjs` (whisper.cpp, faster-whisper or OpenAI) | WhisperX for alignment and speakers |
 | silence and filler removal | transcript gaps + `silencedetect`, reviewed as an EDL | Auto-Editor if installed |
 | shots and contact sheets | PySceneDetect, `../video-finish/scripts/sheet.mjs` | ffmpeg scene filter |
-| beat-aware cuts | `python3 ../motion-reel/scripts/beats.py <music>` for the grid, then snap cuts to it | onsets from ffmpeg `ebur128` |
+| beat-aware cuts | `python3 ../motion-reel/scripts/beats.py <music>` (writes `beats.json` in the current folder), then snap cuts to it | onsets from ffmpeg `ebur128` |
 | sound effects on exact frames, music bed, ducking, -14 LUFS, credits | `scripts/sound_design.py` ([references/sound-design.md](references/sound-design.md)) | ffmpeg `adelay` / `sidechaincompress` / `loudnorm` |
 | CC0 music and recorded effects | `sound_design.py search "<mood>" --category music --allow-network` (Openverse, CC0/PDM by default; ask before the network call) | user-supplied licensed files |
 | captions | `../video-finish/scripts/captions.mjs` ([references/captions.md](references/captions.md)) | SRT sidecar |

@@ -19,10 +19,10 @@ venv_pip() {  # venv_pip <name> <pip spec>
 
 TOOLS="ffmpeg-skill|Typed FFmpeg operations and MCP (MIT)|npx --yes ffmpeg-skill
 fablecut|FableCut browser timeline editor as an MCP server (MIT)|claude mcp add --scope user fablecut -- npx -y fablecut mcp
-faster-whisper|Local transcription; model downloads on first use (MIT)|venv faster-whisper
+faster-whisper|Local transcription; model downloads on first use (MIT)|python3 -m pip install --user faster-whisper
 whisperx|Word alignment and speaker labels; large PyTorch stack (BSD-2-Clause)|venv whisperx
-pyscenedetect|Shot boundary detection (BSD-3-Clause)|venv scenedetect-headless
-earshot|CPU sound effects for sound_design.py; ~350 MB; from GitHub at a pinned commit (MIT)|venv earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
+pyscenedetect|Shot boundary detection (BSD-3-Clause)|venv scenedetect[opencv-headless]
+earshot|CPU sound effects for sound_design.py; ~350 MB; from GitHub at a pinned commit (MIT; Python 3.10+)|venv earshot @ git+https://github.com/Leonxlnx/earshot@7a7f7c5c70d4a763a1eca4b3666af7c77e313f97"
 
 if [ "$1" = "--list" ]; then
   echo "$TOOLS" | while IFS='|' read -r n d c; do printf '%-15s %s\n                %s\n' "$n" "$d" "$c"; done

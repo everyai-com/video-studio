@@ -56,7 +56,7 @@ const studio = {
   platforms: opt('platforms') ? opt('platforms').split(',') : [],
   brief: { product: '', url: '', promise: '', audience: '', cta: '', length: R.len, voice: 'none', budget_usd: 0, must_avoid: [] },
   direction: {},
-  gates: Object.fromEntries([...R.gates, 'publish'].map((g) => [g, 'pending'])),
+  gates: Object.fromEntries(['plan', ...R.gates, 'publish'].map((g) => [g, 'pending'])),
   shots: [],
   audio: {},
   spend: [],

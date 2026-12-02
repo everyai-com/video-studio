@@ -48,6 +48,7 @@ MR="$BASE/skills/motion-reel"
   && ok "playwright + chromium + clayzo ready (shared by motion-reel, screen-demo, video-finish)" \
   || { echo "npm install failed in $MR"; exit 1; }
 (cd "$BASE/skills/ui-walkthrough" && npm install --silent --no-audit --no-fund >/dev/null) \
+  && (cd "$BASE/skills/ui-walkthrough" && npx --yes playwright install chromium >/dev/null) \
   && ok "ui-walkthrough engine ready" || warn "npm install failed in $BASE/skills/ui-walkthrough"
 
 say "4/5  Python audio libraries"

@@ -36,7 +36,7 @@ if (S.shots.length) {
     total += +s.dur || 0;
     console.log(`${pad(s.id, 6)}${pad(s.dept, 8)}${pad(s.lane || '', 9)}${pad((+s.dur || 0).toFixed(1), 6)}${pad(s.status, 10)}${s.what || ''}`);
     if (s.status === 'final' && s.out && !fs.existsSync(path.resolve(dir, s.out.split('#')[0]))) problems.push(`${s.id}: final but ${s.out} is missing`);
-    if (!['script', 'reel', 'gen', 'screen', 'ugc', 'finish', 'own'].includes(s.dept)) problems.push(`${s.id}: unknown dept "${s.dept}"`);
+    if (!['script', 'reel', 'gen', 'screen', 'ugc', 'edit', 'walk', 'finish', 'own'].includes(s.dept)) problems.push(`${s.id}: unknown dept "${s.dept}"`);
   }
   console.log(`${pad('', 23)}${pad(total.toFixed(1), 6)}s total (brief: ${S.brief.length} s)`);
 }

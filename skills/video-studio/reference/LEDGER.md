@@ -12,7 +12,7 @@ One file per production, at its root. Every department reads it and updates its 
   "platforms": ["youtube", "x", "linkedin", "reels"],
   "brief": { "product": "Acme", "url": "https://acme.example", "promise": "…", "audience": "…", "cta": "…", "length": 30, "voice": "fish:<voice-id> | own | none", "budget_usd": 40, "must_avoid": [] },
   "direction": { "chosen": "B", "summary": "in the user's words", "style": "Swiss Grid", "signature": "the logo locks onto the beat as the dashboard lands" },
-  "gates": { "direction": "approved", "script": "pending", "storyboard": "pending", "spend": "pending", "director": "pending", "publish": "pending" },
+  "gates": { "plan": "approved", "direction": "approved", "script": "pending", "storyboard": "pending", "spend": "pending", "director": "pending", "publish": "pending" },
   "shots": [
     { "id": "s1", "dept": "gen", "lane": null, "dur": 2.4, "what": "city at dawn, rain on glass", "status": "draft", "out": "footage/s1.mp4", "notes": "" },
     { "id": "s2", "dept": "reel", "lane": "engine", "dur": 3.2, "what": "dashboard lands, number counts to 2.4 s", "status": "todo", "out": "reel/renders/16x9.mp4#2.4-5.6" }

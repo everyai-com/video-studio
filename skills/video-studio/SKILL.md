@@ -50,7 +50,7 @@ Skip anything the brief already answers (a URL means capture the real brand; "fo
 Then classify it with [reference/FORMATS.md](reference/FORMATS.md). Most requests are one recipe; ambitious ones combine two.
 
 ## 1b. The production plan, then STOP
-Write one screen, in `review/plan.md` once the production is open (step 2), and show it in chat:
+Write one screen and show it in chat. Nothing is created on disk yet:
 - **Departments, in order**, from the routing table below, with one line each on what they make.
 - **Deliverables:** files, lengths, aspect ratios, captions, platforms.
 - **What costs money:** each paid step, the model, count and price (from `treg catalog_get`), and the total. Say "nothing" if nothing does.
@@ -58,7 +58,7 @@ Write one screen, in `review/plan.md` once the production is open (step 2), and 
 - **What you will check:** QC, the critic's scores, the bar in [reference/QUALITY.md](reference/QUALITY.md).
 - **Missing departments** (from the doctor) and how you route around them.
 
-**STOP. Wait for the user's yes.** No department runs before it. Record the plan and the yes in `studio.json → direction`.
+**STOP. Wait for the user's yes.** No department runs and no production folder is opened before it. After the yes, open the production (step 2), save the plan as `review/plan.md`, and set `gates.plan = "approved"`.
 
 ## Routing
 Send each part of the job to one department. Names are exact; the test checks every one is shipped in `skills/`, `agents/`, or installed by `install.sh`.
@@ -86,7 +86,7 @@ If a department is missing (`doctor.mjs` says so), route around it and tell the 
 ```
 node <this skill>/scripts/new.mjs productions/<slug> --recipe <recipe-id> [--fmt 16x9,9x16] [--title "…"]
 ```
-It creates the production folder and `studio.json`, the ledger every department reads and writes (schema: [reference/LEDGER.md](reference/LEDGER.md)). Folders: `script/`, `reel/` (created by motion-reel's init), `footage/`, `screen/`, `ugc/`, `audio/`, `finish/`, `review/`, `delivery/`. Work from the production folder from here on. `node <this skill>/scripts/ledger.mjs` prints the board (shots, owners, status, spend, gates) at any time.
+It creates the production folder and `studio.json`, the ledger every department reads and writes (schema: [reference/LEDGER.md](reference/LEDGER.md)). Folders: `script/`, `reel/` (created by motion-reel's init), `footage/`, `screen/`, `ugc/`, `edit/`, `walkthrough/`, `audio/`, `finish/`, `review/`, `delivery/`. Work from the production folder from here on. `node <this skill>/scripts/ledger.mjs` prints the board (shots, owners, status, spend, gates) at any time.
 
 ## 3. Direction, then STOP
 Inspiration first, never code first. Pull references (motion-reel's What Ships search for launch films, the user's own references, trending videos via treg for UGC/short-form), look at them (download, extract frames, Read the images), and write 2–3 genuinely different directions in `review/directions.md`. Each one: the hook line, the **signature moment** (the shot people will retell, built from the brand's own mark or noun), the style (from motion-reel's `reference/STYLES.md` for designed films), the recipe and which department makes which part, length, music plan, and spend.
@@ -129,6 +129,8 @@ node <studio>/../video-finish/scripts/transcribe.mjs audio/vo.wav               
 node <studio>/../video-finish/scripts/captions.mjs finish/words.json --fmt 9x16 --style pop
 node <studio>/../video-finish/scripts/assemble.mjs finish/cut.json             # master (one lossy encode)
 ```
+**Checkpoint before the master.** Run only `--draft` first. Show the draft and say how long the master renders take (every format); render the masters after the user's yes.
+
 Every format gets its own cut (a 9:16 is re-cut and re-framed, not a letterboxed 16:9). Each assemble ends with `qc.mjs`: dead time, black frames, silence, loudness, spec, poster.
 
 ## 8. Critique loop: at least 2 rounds, until every score is ≥ 8

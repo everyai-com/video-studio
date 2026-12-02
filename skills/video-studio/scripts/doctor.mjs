@@ -66,7 +66,7 @@ if (FIX) {
   const run = (cwd, cmd, args) => { console.log(`$ (cd ${cwd} && ${cmd} ${args.join(' ')})`); return spawnSync(cmd, args, { cwd, stdio: 'inherit' }).status === 0; };
   if (!pwOK || !resolves(mr, '@clayzo/animation')) { run(mr, 'npm', ['install', '--no-audit', '--no-fund']); run(mr, 'npx', ['--yes', 'playwright', 'install', 'chromium']); }
   const uw = path.join(SKILLS, 'ui-walkthrough');
-  if (fs.existsSync(uw) && !resolves(uw, 'playwright')) run(uw, 'npm', ['install', '--no-audit', '--no-fund']);
+  if (fs.existsSync(uw) && !resolves(uw, 'playwright')) { run(uw, 'npm', ['install', '--no-audit', '--no-fund']); run(uw, 'npx', ['--yes', 'playwright', 'install', 'chromium']); }
   if (py.status !== 0) run(SKILLS, 'python3', ['-m', 'pip', 'install', '--user', '-q', '-r', path.join(mr, 'requirements.txt')]);
   console.log('\nRe-run without --fix to see what is still missing. External skills and paid services are never installed silently: run their fix lines yourself.');
   process.exit(0);

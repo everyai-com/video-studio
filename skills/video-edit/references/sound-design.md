@@ -47,7 +47,7 @@ python3 $S/sound_design.py render sound/cues.json --video footage/edit.mp4 -o ex
 
 The tool finds earshot in this order: the in-process Python package, `--earshot-bin`,
 `$EARSHOT_BIN`, `earshot` on PATH, then the isolated environment that
-`scripts/install.py --with-tools earshot` creates. If earshot is missing, the error names the
+`scripts/install-tools.sh` creates (yes to earshot). If earshot is missing, the error names the
 install command.
 
 ## Cue list
