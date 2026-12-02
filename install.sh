@@ -5,7 +5,8 @@
 #   sh install.sh                     for your user: ~/.claude/skills + ~/.claude/agents (works in every project)
 #   sh install.sh --project <dir>     into one project: <dir>/.claude/skills + <dir>/.claude/agents
 #   sh install.sh --link              symlink instead of copy (for contributors working on this repo)
-#   sh install.sh --no-external       skip third-party skills (anatomy, clayzo, make-ugc + treg, remotion, hyperframes family)
+#   sh install.sh --no-external       skip third-party skills (anatomy, clayzo, make-ugc + treg, remotion, hyperframes family,
+#                                     earshot + real-sound, real-sfx, motion-craft skills)
 #
 # Safe to re-run: anything it replaces is moved to <name>.bak-<time> first.
 set -e
@@ -71,6 +72,15 @@ if [ "$EXTERNAL" = 1 ]; then
   ext heygen-com/hyperframes media-use
   ext heygen-com/hyperframes reverse-any-video
   ext heygen-com/hyperframes style-sampling
+  ext heygen-com/hyperframes remotion-to-hyperframes
+  ext heygen-com/hyperframes slideshow
+  ext heygen-com/hyperframes figma
+  ext Leonxlnx/earshot earshot
+  ext Leonxlnx/earshot real-sound
+  ext Clipwing/skills real-sfx
+  ext emilkowalski/skills emil-design-eng
+  ext emilkowalski/skills animation-vocabulary
+  ext emilkowalski/skills review-animations
   # app-installed: cardboard (the Cardboard app installs its own skill)
   echo "  Optional: video-edit tools (sh $BASE/skills/video-edit/scripts/install-tools.sh), Cardboard (File › Install Agent Tools…), the treg CLI (curl -fsSL https://treg.to/install.sh | sh), the Fish Audio MCP."
 else

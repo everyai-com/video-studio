@@ -20,7 +20,7 @@ Departments: **script** = video-script · **reel** = motion-reel (lanes: engine,
 | `data-video` | Stats, charts, report highlights, "year in numbers" | script → reel (or Remotion for data-driven batches) → finish | 15–45 s |
 | `batch` | Many personalized or templated variants (per customer, per city, per SKU) | reel preset (or Remotion) → finish loop | per variant |
 | `hand-drawn` | Whiteboard, sketch, watercolour explainer | script → reel (brush lane) → VO → finish | 20–60 s |
-| `object` | Physical product reveal, teardown, exploded view | script → reel (anatomy lane) → finish | 10–30 s |
+| `object` | Physical product reveal, teardown, exploded view, how-it-works | anatomy-reel (figure + page) → script → reel (anatomy lane) → finish | 10–30 s · + interactive page |
 | `logo-sting` | Logo reveal, intro/outro, bumper | reel (clayzo mark) → finish | 2–6 s · all formats |
 | `app-preview` | App Store / Play preview video | screen (simulator or web) → finish (store specs) | 15–30 s · store sizes |
 | `montage` | Event recap, highlight reel from supplied footage, beat-cut | finish (beats on the music grid) + reel titles | 30–90 s |
@@ -74,8 +74,12 @@ Every number from a source the user gave; the source line on screen. One chart i
 ## batch
 Make one hero film, then template it: motion-reel preset + a data file and a loop over `init.sh` / `render.mjs` (parallel productions), or Remotion when a client must edit it. Render one variant, approve, then the rest. QC every output.
 
-## hand-drawn / object / logo-sting
-Straight to motion-reel's Brush, Anatomy or Clayzo lane; see its references. The studio adds sound, formats and delivery.
+## object
+The front door is `anatomy-reel`: `node motion-reel/scripts/anatomy.mjs from "<product>" [--photo p.jpg]` opens `anatomy/<slug>/` with a brief and the closest worked figure (espresso-machine for appliances, typewriter for linkages, raptor-engine for pipework, …). Truth first (real dimensions, travel, pressure from the spec sheet), then 80–150 parts, then the draw / `shots` / LOOK loop until it reads as the real machine at 1× and at a 4× macro. `anatomy.mjs page <slug>` writes the interactive page (a second deliverable: publish it as an Artifact or put it on the product page). Then motion-reel's Anatomy lane makes the film from the same figure: tumble-in or a macro hook, assemble on eighths with a live part count, the mechanism working in macro with a readout from the same values that move the parts, the explode as the signature, the snap on the downbeat, the hero as the poster. Worked films: `examples/anatomy-espresso` and `examples/anatomy-typewriter`.
+Trap: a pretty object that does nothing. The film is the mechanism working; every number on screen is true.
+
+## hand-drawn / logo-sting
+Straight to motion-reel's Brush or Clayzo lane; see its references. The studio adds sound, formats and delivery.
 
 ## app-preview
 Record on the iOS Simulator (`xcrun simctl io booted recordVideo`) or the web build via screen-demo, then `video-finish` to the store's exact sizes and length (PLATFORMS.md). No device frames inside the video when the store adds its own.

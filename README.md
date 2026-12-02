@@ -21,8 +21,9 @@ Launch reels, explainers, product demos, UGC ads, cinematic brand films, Shorts/
   screen-demo      product demos of the real app, spring camera
   ai-footage       Seedance, Veo, Hailuo, Wan… via treg
   make-ugc*        AI creator ads
-  hyperframes*     HTML-to-video, rebuild a video, fetch media (6 skills)
-  cardboard*       edit inside the Cardboard app
+  anatomy-reel     products and mechanisms as true isometric figures
+  hyperframes*     second render lane: HTML/GSAP, website-to-video, graphics over footage, rebuild a video (9 skills)
+  cardboard*       timeline editing inside the Cardboard app
   video-finish     assemble, captions, reframe, mix, QC, deliver
   sound-engineer   agent: music, SFX, mix
   video-critic     agent: fresh-eyes scoring
@@ -36,13 +37,16 @@ Launch reels, explainers, product demos, UGC ads, cinematic brand films, Shorts/
 | `motion-reel` | Deterministic films in code: real UI and type on springs, beat-synced score and SFX. Lanes: **engine**, **Clayzo** (glass, logo endings, shaders), **Anatomy** (physical objects that assemble and explode), **Brush** (pencil, ink, watercolour that draw themselves). 50 named styles. Crew mode. Parallel rendering. |
 | `video-edit` | Editing footage that already exists: trim, cut, split, join, crop, speed, freeze; talking-head and podcast edits; silence and filler removal; transcript-aligned and beat-aware cuts; scene detection and contact sheets; frame-accurate SFX and CC0 music beds with a credits file; exports. Adapted from [playlikeboy/video-studio](https://github.com/playlikeboy/video-studio) (MIT) |
 | `ui-walkthrough` | Narrated training and onboarding films of a real web app: the live UI recorded, hand-drawn marks on real buttons, quizzes, chapters, FAQ cards, every voice take checked by transcription |
+| `anatomy-reel` | A physical product or mechanism from its name or a photo: a true, dense isometric figure, an interactive web page (orbit, zoom, controls, explode) and a film-ready figure for motion-reel's Anatomy lane. 8 worked figures to start from |
 | `ai-footage` | Real-looking people, places and products from video and image models through treg, with a continuity bible, start frames, drafts first, and the cost before every paid step |
 | `screen-demo` | Your real web app, scripted as steps, recorded at 2×, composed with a spring camera that pushes in on every action, a smooth cursor, and waits squeezed out |
 | `video-finish` | Cut lists to masters (one lossy encode), word-timed captions with real fonts, spring reframing to 9:16, VO + ducked music + SFX at -14 LUFS, poster as frame 0, QC, per-platform delivery |
 | `video-critic` | An agent that scores every draft on 10 criteria with timestamped evidence and names the three fixes that matter most |
 | `sound-engineer` | An agent that owns the sound: music audition, a real recording on every cue, every take judged by ear, the mix analysed and scored to 8+ on six criteria |
 
-Third-party departments are installed from their own repositories, never copied: [`anatomy`](https://github.com/wheresryan22/anatomy), [Clayzo skills](https://github.com/clayzo/agent-skills), [`make-ugc` + `treg`](https://github.com/superdesigndev/treg), [`remotion-best-practices`](https://github.com/remotion-dev/skills), the [HyperFrames family](https://github.com/heygen-com/hyperframes) (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`), and Cardboard (its app installs its skill) if you edit there. If one is missing, the studio routes around it.
+Third-party departments are installed from their own repositories, never copied: [`anatomy`](https://github.com/wheresryan22/anatomy), [Clayzo skills](https://github.com/clayzo/agent-skills), [`make-ugc` + `treg`](https://github.com/superdesigndev/treg), [`remotion-best-practices`](https://github.com/remotion-dev/skills), the [HyperFrames family](https://github.com/heygen-com/hyperframes) (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`), Cardboard (its app installs its skill) if you edit there, the sound engineer's [`earshot` + `real-sound`](https://github.com/Leonxlnx/earshot) and [`real-sfx`](https://github.com/Clipwing/skills), and the critic's motion-craft skills from [emilkowalski/skills](https://github.com/emilkowalski/skills).
+
+Also works with, if you have them: the HeyGen avatar and video plugin, a Figma motion plugin, and `stageshow`. If one is missing, the studio routes around it.
 
 ## Install
 

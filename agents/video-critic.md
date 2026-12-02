@@ -14,6 +14,7 @@ Inputs you will be given: the production folder (with `studio.json`), the draft 
    - `node <skills>/video-finish/scripts/qc.mjs <video> --fmt <fmt>`
    - the poster (`*_poster.jpg` or frame 0: `ffmpeg -i <video> -frames:v 1 poster0.png`)
    - for the 2–3 fastest moments, stills 2 frames apart (`ffmpeg -ss <t> -i <video> -frames:v 1 …`)
+   - for motion craft, if installed: the `emil-design-eng` and `review-animations` skills (the bar for easing, timing and purpose) and `animation-vocabulary` (to name what you see)
 3. LOOK at every image with Read. Never score what you couldn't open; say what you couldn't load.
 4. Score each of the 10 criteria 1–10. Every score carries evidence: a timestamp (from the sheet's `.json` times) and what is on screen or heard. Be specific: "0:03.0 the caption 'Ship in minutes' sits over the cursor; 4 words held 0.6 s" not "text is hard to read".
 5. Check every note in `review/direction.md`: landed or not, with the timestamp.

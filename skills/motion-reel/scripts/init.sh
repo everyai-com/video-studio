@@ -24,7 +24,7 @@ cp "$SKILL"/engine/lib/motion.js "$SKILL"/engine/lib/motion.test.js "$DEST"/film
 for f in render.mjs render-worker.mjs sync.mjs sfx.mjs capture.mjs inspect.mjs whatships.mjs beats.py music.py vo.py mix.py review.py preset.mjs clayzo.mjs clayzo-kit.mjs anatomy.mjs soundcheck.py edl.mjs audition.mjs audition_measure.py sfx-real.mjs sfxlib.mjs ears.py soundreview.mjs; do cp "$SKILL/scripts/$f" "$DEST/scripts/"; done
 mkdir -p "$DEST"/scripts/lib && cp "$SKILL"/scripts/lib/hf.mjs "$DEST"/scripts/lib/
 mkdir -p "$DEST"/scripts/clayzo-templates && cp "$SKILL"/templates/clayzo/*.mjs "$DEST"/scripts/clayzo-templates/
-mkdir -p "$DEST"/scripts/anatomy-templates && cp "$SKILL"/templates/anatomy/*.js "$DEST"/scripts/anatomy-templates/
+mkdir -p "$DEST"/scripts/anatomy-templates && cp "$SKILL"/templates/anatomy/*.js "$DEST"/scripts/anatomy-templates/ && cp "$SKILL"/templates/anatomy-brief.md "$DEST"/scripts/
 mkdir -p "$DEST"/scripts/crew-templates && cp "$SKILL"/templates/crew/* "$DEST"/scripts/crew-templates/
 cp "$SKILL"/templates/brief.md "$SKILL"/templates/timeline.json "$DEST"/
 cp "$SKILL"/templates/docs/*.md "$DEST"/docs/

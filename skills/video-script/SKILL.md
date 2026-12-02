@@ -21,6 +21,8 @@ Read the brief (`studio.json` if inside a production), the brand's own words (si
 - **On-screen text:** ≤ 6 words per card for social, each held max(0.8 s, 0.3 s × words) once fully on screen. Captions of the VO are separate from designed on-screen text.
 - **End:** the CTA lands with ≥ 1.5 s of hold; the last frame works as a poster.
 
+**Formats:** Shorts and Reels, re-watch Reels, long-form YouTube, viral remixes and AI-video prompt packs each have their own recipe in [reference/FORMATS.md](reference/FORMATS.md). Read the one that fits before writing.
+
 ## Structures by recipe
 | Recipe | Structure |
 |---|---|

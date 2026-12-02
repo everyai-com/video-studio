@@ -36,7 +36,7 @@ add('tools', 'treg', has('treg'), ver('treg'), 'curl -fsSL https://treg.to/insta
 
 // ---- bundled departments
 const deps = [['motion-reel', ['playwright', '@clayzo/animation']], ['screen-demo', ['playwright']], ['video-finish', ['playwright']]];
-for (const name of ['video-studio', 'video-script', 'motion-reel', 'video-edit', 'ui-walkthrough', 'ai-footage', 'screen-demo', 'video-finish']) {
+for (const name of ['video-studio', 'video-script', 'motion-reel', 'anatomy-reel', 'video-edit', 'ui-walkthrough', 'ai-footage', 'screen-demo', 'video-finish']) {
   add('departments', name, fs.existsSync(path.join(SKILLS, name, 'SKILL.md')), path.join(SKILLS, name), 'Re-install the video-studio repo (install.sh)');
 }
 const mr = path.join(SKILLS, 'motion-reel');
@@ -57,6 +57,15 @@ const ext = [
   ['media-use', 'fetching and preparing media', 'npx skills add heygen-com/hyperframes --skill media-use -g -y'],
   ['reverse-any-video', 'rebuilding a video from a reference', 'npx skills add heygen-com/hyperframes --skill reverse-any-video -g -y'],
   ['style-sampling', 'sampling a style from references', 'npx skills add heygen-com/hyperframes --skill style-sampling -g -y'],
+  ['remotion-to-hyperframes', 'port a Remotion project to HyperFrames', 'npx skills add heygen-com/hyperframes --skill remotion-to-hyperframes -g -y'],
+  ['slideshow', 'HyperFrames slideshows', 'npx skills add heygen-com/hyperframes --skill slideshow -g -y'],
+  ['figma', 'HyperFrames from Figma frames', 'npx skills add heygen-com/hyperframes --skill figma -g -y'],
+  ['earshot', 'sound engineer: generated SFX', 'npx skills add Leonxlnx/earshot --skill earshot -g -y'],
+  ['real-sound', 'sound engineer: judge takes by ear', 'npx skills add Leonxlnx/earshot --skill real-sound -g -y'],
+  ['real-sfx', 'sound engineer: real recorded SFX on cues', 'npx skills add Clipwing/skills --skill real-sfx -g -y'],
+  ['emil-design-eng', 'motion craft bar for the critic', 'npx skills add emilkowalski/skills --skill emil-design-eng -g -y'],
+  ['animation-vocabulary', 'names for motion effects', 'npx skills add emilkowalski/skills --skill animation-vocabulary -g -y'],
+  ['review-animations', 'motion review checklist', 'npx skills add emilkowalski/skills --skill review-animations -g -y'],
   ['cardboard', 'editing in the Cardboard app (optional)', 'Cardboard › File › Install Agent Tools…'],
 ];
 for (const [name, why, fix] of ext) { const p = findSkill(name); add('external', name, p, p ? `${why} · ${path.dirname(p)}` : why, fix); }

@@ -61,6 +61,18 @@ Common jobs:
 - **Transcript-aligned cuts:** cut on word boundaries from the word timings, with 80–150 ms handles so words don't clip.
 - **Beat-aware montage:** measure the grid, cut on beats or bar lines, hold shots for whole beats.
 
+**The cut plan is a gate.** For any recording longer than a minute, write `edit/cut-plan.md` (silences, fillers, retakes, keep ranges) and show it before cutting. Ask about the edge cases: "a 0.7 s pause at 0:23: emphasis or cut?", "5 ums in 30 s: cut all or keep a few?".
+
+**Talking-head polish in Descript** is an option when the user has a Descript plan: filler removal that sounds natural, Studio Sound, eye-contact correction. It uploads the footage, so ask first; then download the published file and continue here.
+
+## 4b. Motion graphics over footage
+Titles, callouts, arrows, stat counters and animated captions on top of real footage:
+1. After the cut, transcribe the edited file and write `edit/motion-board.md`: one row per phrase, `| time | phrase | animation |`.
+2. **Show the motion board and wait for a yes before rendering.**
+3. Build each row as a HyperFrames composition (the `hyperframes` skill; `hyperframes-registry` for ready blocks), or as `motion-reel` alpha overlays when the film uses a motion-reel style. Follow the brand's colours and fonts; never substitute them.
+4. Preview (`npx hyperframes preview`), render, and screenshot each beat at its most visible moment. Check: nothing covers a face, arrows point at the right thing, no overlaps, numbers and spelling right.
+5. Stop after 3 drafts and hand back specific questions instead of looping.
+
 ## 5. Execute
 - Argument arrays, never shell strings built from filenames or transcript text.
 - Paths stay inside the project unless the user picks another place.

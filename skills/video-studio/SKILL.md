@@ -15,6 +15,7 @@ You are the production manager of a small, very good studio. You do not make the
 |---|---|---|
 | Writers' room | `video-script` | hooks, scripts, VO lines, on-screen text, shot lists for every format; `script.json` with timings |
 | Motion graphics | `motion-reel` | deterministic code-rendered films: real UI, kinetic type, springs, beat-synced sound. Lanes: engine, Clayzo (glass, logo endings, shaders), Anatomy (physical objects that assemble/explode), Brush (pencil, ink, watercolour that draw themselves). 50 named styles, crew mode |
+| Objects | `anatomy-reel` | a physical product or mechanism from its name or a photo: a true isometric figure, its interactive web page, and the figure motion-reel's Anatomy lane films |
 | Generated footage | `ai-footage` | real-looking people, places and products from video models (Seedance, Veo, Hailuo, Wan, MiniMax) and image models via treg: style bible, character lock, start frames, drafts then finals |
 | Editing | `video-edit` | cuts of footage that already exists: trim, split, join, crop, speed, talking-head and podcast edits, silence and filler removal, transcript-aligned and beat-aware cuts, scene detection, frame-accurate SFX and CC0 music beds |
 | Training films | `ui-walkthrough` | narrated training and onboarding films of a real web app: recorded live UI, hand-drawn marks, quizzes, chapters, checked voice takes |
@@ -68,15 +69,18 @@ Send each part of the job to one department. Names are exact; the test checks ev
 | script, hooks, VO lines, shot list | `video-script` |
 | motion graphics or a launch reel made from scratch | `motion-reel` |
 | editing footage that already exists | `video-edit` |
+| a physical product or mechanism figure | `anatomy-reel` |
 | a training or onboarding film of a real web app | `ui-walkthrough` |
 | a product screen demo | `screen-demo` |
 | AI-generated footage | `ai-footage` |
 | a UGC ad | `make-ugc` |
-| HTML-to-video, rebuilding a video, fetching media | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling` |
-| editing inside Cardboard | `cardboard` |
+| HTML/GSAP compositions, website-to-video, motion graphics over footage, rebuilding a video, slideshows, Figma frames, fetching media | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `remotion-to-hyperframes`, `slideshow`, `figma` |
+| timeline editing inside Cardboard | `cardboard` |
 | finishing, captions, reframing, delivery | `video-finish` |
-| sound: music, SFX, mix | `sound-engineer` |
-| review and scoring | `video-critic` |
+| sound: music, SFX, mix (it uses `earshot`, `real-sound`, `real-sfx`) | `sound-engineer` |
+| review and scoring (motion craft from `emil-design-eng`, `review-animations`, `animation-vocabulary`) | `video-critic` |
+
+**Two render lanes.** HyperFrames is first-class next to motion-reel. Pick `hyperframes` for HTML/CSS/GSAP compositions, website-to-video, graphics over existing footage, rebuilding a reference video, and Remotion ports. Pick `motion-reel` for its crafted styles and its Anatomy, Brush and Clayzo lanes, and for beat-locked launch reels. Say which lane and why in the plan.
 
 If a department is missing (`doctor.mjs` says so), route around it and tell the user in the plan: for example, no `make-ugc` means `ai-footage` plus `video-finish` captions; no HyperFrames means `motion-reel`; no `cardboard` means `video-edit`.
 
@@ -99,7 +103,7 @@ Inspiration first, never code first. Pull references (motion-reel's What Ships s
 Run `video-script` for the chosen direction. It writes `script/script.md` (readable) and `script/script.json` (lines with timing, VO, on-screen text, visual cue per beat). Then cast every shot: add it to `studio.json → shots` with its department, lane, duration, and what it hands back (a file path). Rules for casting:
 - **Real product UI** → `screen-demo` (live flow) or `motion-reel` engine (designed, captured screenshots). Never generate UI with a video model.
 - **Type, logos, data, diagrams, transitions, end cards** → `motion-reel` (engine / Clayzo / Brush).
-- **Physical object or mechanism** → `motion-reel` Anatomy lane.
+- **Physical object or mechanism** → `anatomy-reel` (figure from a name or photo, plus its interactive page) → `motion-reel` Anatomy lane.
 - **Real-looking people, places, atmosphere** → `ai-footage`. A creator talking to camera → `make-ugc`.
 - **The user's own footage** → `video-edit` (or `cardboard` if they edit there), then `video-finish`.
 - **A training or onboarding film of a real app** → `ui-walkthrough` (it records, voices and assembles its own film).

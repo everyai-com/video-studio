@@ -6,7 +6,17 @@
 - `ui-walkthrough`: new department for narrated training and onboarding films of a real web app. Ships the Caveat and Kalam fonts under the SIL OFL 1.1.
 - `install.sh` installs the HyperFrames family (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`) from heygen-com/hyperframes. `doctor.mjs` checks them and the new departments.
 - New recipe `training`; `talking-head` and `clips` now run through `video-edit`.
+- HyperFrames is a first-class render lane next to motion-reel (plus `remotion-to-hyperframes`, `slideshow`, `figma`). The sound engineer's `earshot`, `real-sound` and `real-sfx`, and the critic's motion-craft skills from emilkowalski/skills, install from their own repositories.
+- `video-edit` gains a cut-plan gate and a motion-graphics-over-footage path (motion board, approval, HyperFrames or motion-reel overlays, capped at 3 drafts). `video-script` gains format recipes: Shorts, re-watch Reels, YouTube, viral remix, AI-video prompt packs.
 - `test/structure.mjs`: every skill has name and description frontmatter, and every routed department ships here or is installed by `install.sh`. Runs before the smoke test.
+- `anatomy-reel`: new department, the front door for physical objects. A product name or photo becomes a brief (truth, parts list, stages, assemblies, controls) and a figure started from the closest worked figure (`anatomy.mjs from`), drawn and LOOKed at in an 8-pose sheet (`anatomy.mjs shots`), and shipped as a self-contained interactive page (`anatomy.mjs page`: orbit, zoom, a slider per control, explode, build, idle tour) and as a film figure. Wired into video-studio's `object` recipe.
+- motion-reel Anatomy lane:
+  - Any-axis parts from the kit's lathe and tube (`f.lathe`, `f.bar`, `f.ball`, `f.tube`, `f.frame`) and free-axis flips (`f.turn`): typebars, levers, lids, gimbals re-shade correctly at every angle.
+  - Deterministic shaders registered to the figure (`shaders: { … }`): full resolution at any zoom, the kit's GLSL prelude at the current pose, riding with their assembly through assemble and explode. A front layer (`f.layer('front')`) paints over them.
+  - `ANAT.pose()` sets a frame directly (stills, the page, films that compute their own values); the runtime also works without the film engine.
+  - 8 worked figures: the anatomy skill's 8 examples ported for film (espresso-machine and typewriter figures are not in yet). `templates/films/anatomy-proof.js` puts any figure through every shot for `render.mjs --verify`.
+  - `check` also tries mid-range controls and more poses, and flags NaN, layer changes and thin figures.
+  - Fixed: frames could keep raster from the previous frame (a part landing at partial opacity, edge anti-aliasing), caught by the forward-walk check; `commit` now re-attaches each svg every frame.
 
 ## 1.0.1 (2026-10-21)
 - video-studio: real choices are asked as clickable options (AskUserQuestion, recommended first, with previews), after showing reference stills; a "do it" fast path that sends a watchable draft early and keeps polishing after.
