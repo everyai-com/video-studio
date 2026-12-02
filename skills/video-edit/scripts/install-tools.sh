@@ -17,8 +17,8 @@ venv_pip() {  # venv_pip <name> <pip spec>
     && echo "  installed $1 in $VENVS/$1 (add $VENVS/$1/bin to PATH to use its CLI)"
 }
 
-TOOLS="ffmpeg-skill|Typed FFmpeg operations and MCP (MIT)|npx --yes ffmpeg-skill
-fablecut|FableCut browser timeline editor as an MCP server (MIT)|claude mcp add --scope user fablecut -- npx -y fablecut mcp
+TOOLS="ffmpeg-skill|Typed FFmpeg operations and MCP (MIT)|npx --yes ffmpeg-skill@3.10.1
+fablecut|FableCut browser timeline editor as an MCP server (MIT)|claude mcp add --scope user fablecut -- npx -y fablecut@1.18.0 mcp
 faster-whisper|Local transcription; model downloads on first use (MIT)|python3 -m pip install --user faster-whisper
 whisperx|Word alignment and speaker labels; large PyTorch stack (BSD-2-Clause)|venv whisperx
 pyscenedetect|Shot boundary detection (BSD-3-Clause)|venv scenedetect[opencv-headless]
